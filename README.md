@@ -1,6 +1,16 @@
 # 星猫的工位发明｜短片工程
 
-## 三条短片 v2 · 待审
+## 星猫造物局 01 · 最后一颗鱼丸
+
+加班到半夜，工程猫阿铆想用风扇吹凉最后一颗鱼丸。隔壁小鸭觉得，这家外卖送得可真快。
+
+[观看或下载 29 秒 MP4](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/S01E01_%E6%9C%80%E5%90%8E%E4%B8%80%E9%A2%97%E9%B1%BC%E4%B8%B8/final.mp4) · [封面](review/S01E01_最后一颗鱼丸/cover.jpg) · [文案](review/S01E01_最后一颗鱼丸/caption.md) · [逐镜来源](review/S01E01_最后一颗鱼丸/provenance.md) · [验收记录](review/S01E01_最后一颗鱼丸/qa.md) · [角色与分镜手册](STYLE.md)
+
+<img src="review/S01E01_最后一颗鱼丸/cover.jpg" width="270" alt="阿铆、吹飞的鱼丸和张嘴的小鸭">
+
+本集为 AI 制作的原创动态漫画，单集待审。角色、布景、声音都由代码生成。没有真实用户图像、真人录音和平台发布功能。
+
+## 三条三维技术参考 v2 · 待审
 
 三条各 16 秒，均为原创三维概念动画。字幕、拟音、封面、镜头来源和本地验收记录随版本保存。没有实机测量结果。
 
@@ -28,7 +38,14 @@
 ```sh
 python3 -m pip install -r requirements.txt
 
-# 新片可单独选择 clock、cup 或 bud
+# 漫画第一集。无需 C++ 和 Embree
+mkdir -p build/comic
+python3 tools/comic/episode.py proof
+bash tools/comic/export.sh
+python3 tools/check.py comic
+python3 tools/play.py review/S01E01_最后一颗鱼丸/final.mp4 29
+
+# 三维参考短片可单独选择 clock、cup 或 bud
 id=clock
 bash tools/shorts/render.sh "$id"
 bash tools/shorts/finish.sh "$id"
@@ -41,7 +58,8 @@ python3 tools/check.py
 python3 tools/play.py
 ```
 
-- 新片每条 384 帧，使用独立模型、动作及机位。仅检查已下载的成片可直接运行 verify.sh。所有命令从项目根目录执行。
+- 漫画的角色、场景、时间线、封面在 tools/comic/episode.py，拟音在 sound.py。使用 Skia 与 Noto Sans CJK SC Bold 字体集合。proof 生成镜头抽样图，export.sh 输出 696 帧和独立封面。
+- 三维参考短片每条 384 帧，使用独立模型、动作及机位。仅检查已下载的成片可直接运行 verify.sh。所有命令从项目根目录执行。
 - 上一条的 render.sh 编译 scene.cpp，生成 408 帧 1080×1920 RGB 中间视频。预留约 1 GB 临时空间。
 - finish.sh 调用同一渲染器输出独立封面机位，再合成机械拟音和字幕，导出 H.264/AAC。字体、编译器和编码器版本可能影响输出哈希。
 - check.py 通过 FFmpeg 解码、检查帧数、暗帧、封面和响度，生成 build/contact.png。play.py 通过仅本机可访问的临时服务播放单一 MP4，并输出时长、尺寸、音频解码字节数、总帧、掉帧。两项测试也能直接对仓库里的成片运行。

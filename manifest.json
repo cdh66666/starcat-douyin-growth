@@ -1,6 +1,45 @@
 {
   "episodes": [
     {
+      "version": "v1",
+      "id": "S01E01_最后一颗鱼丸",
+      "state": "待审核",
+      "published": false,
+      "type": "AI 原创动态漫画",
+      "artifacts": [
+        {
+          "path": "review/S01E01_最后一颗鱼丸/final.mp4",
+          "bytes": 45516014,
+          "sha256": "dafbcd03d5e23a4118bf75f46fc743cfc1b052339839621c3a67bddefbbfd424"
+        },
+        {
+          "path": "review/S01E01_最后一颗鱼丸/cover.jpg",
+          "bytes": 1369201,
+          "sha256": "ff08924824620d9ed61965c6b991762ce034c22bc06c576dee271d1520fde8ac"
+        },
+        {
+          "path": "review/S01E01_最后一颗鱼丸/caption.md",
+          "bytes": 730,
+          "sha256": "3b56cd470734fac3e91a7193f3bd3919f36ad46b2a19d72d8aaf1ff07a31507a"
+        },
+        {
+          "path": "review/S01E01_最后一颗鱼丸/provenance.md",
+          "bytes": 2535,
+          "sha256": "1625243f9e2527e9f463c9434f189ddac0e8701a3eacebc1bb9b559ea9b7c3d4"
+        },
+        {
+          "path": "review/S01E01_最后一颗鱼丸/qa.md",
+          "bytes": 2234,
+          "sha256": "2b4aa8a6edfb3e9567ffa2e1c9068efe55e34b44e17085d887f887933b960dd6"
+        },
+        {
+          "path": "review/S01E01_最后一颗鱼丸/status.txt",
+          "bytes": 10,
+          "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+        }
+      ]
+    },
+    {
       "version": "v2",
       "id": "20261230_01_第四颗",
       "state": "待审核",

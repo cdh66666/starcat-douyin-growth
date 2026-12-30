@@ -5,10 +5,13 @@ import numpy as np
 from PIL import Image
 import sys
 key=sys.argv[1] if len(sys.argv)>1 else None
-if key:
+if key=='comic':
+    files={'comic':'S01E01_最后一颗鱼丸'}
+    cuebook={'comic':[.07,1.75,5.75,7.53,8.07,8.42,9.19,11.84,13.02,14.42,17.92,19.17,21.06,23.49,24.79,26.12,26.45,26.96]}
+elif key:
     from shorts.batch import files,events as cuebook
 root=Path('review')/(files[key] if key else '20261230_01_第四颗')
-duration=16 if key else 17
+duration=29 if key=='comic' else (16 if key else 17)
 video=root/'final.mp4'
 Path("build").mkdir(exist_ok=True)
 def capture(*args):
@@ -27,7 +30,7 @@ levels=frames.mean(axis=(1,2,3))
 assert levels.min()>18
 change=np.abs(np.diff(frames.astype(np.int16),axis=0)).mean(axis=(1,2,3))
 indices=[0,14,31,43,54,62,74,88,104,114,130,149,166,181,198,217,227,239,253,275,291,314,332,352,361,379,391,407]
-if key:indices=np.linspace(0,383,28).round().astype(int)
+if key:indices=np.linspace(0,duration*24-1,28).round().astype(int)
 board=Image.new('RGB',(144*7,256*4))
 for i,idx in enumerate(indices):
     board.paste(Image.fromarray(frames[idx]),(144*(i%7),256*(i//7)))
@@ -44,5 +47,5 @@ for t in events:
     k=round(t*48000)
     block=pcm[k-2400:k+2400].reshape(-1,48)
     ms=int(np.mean(block**2,axis=1).argmax())-50
-    print('Mechanical cue',t,'peak offset (ms)',ms)
+    print('Foley cue',t,'peak offset (ms)',ms)
     assert abs(ms)<1000/24
