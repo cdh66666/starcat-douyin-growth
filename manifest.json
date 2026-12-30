@@ -1,0 +1,39 @@
+{
+  "version": "v1",
+  "id": "20261230_01_第四颗",
+  "state": "待审核",
+  "published": false,
+  "type": "AI 辅助原创 3D 概念演示",
+  "artifacts": [
+    {
+      "path": "review/20261230_01_第四颗/final.mp4",
+      "bytes": 14665070,
+      "sha256": "a52706665387ecf48013b80d7043da900b4a69dd9cfb4a5bc54d9519160f7f2a"
+    },
+    {
+      "path": "review/20261230_01_第四颗/cover.jpg",
+      "bytes": 489321,
+      "sha256": "74a9603ca87e74b9629dd4c299e492bc4410b89fb44450edb78db5f702e970f0"
+    },
+    {
+      "path": "review/20261230_01_第四颗/caption.md",
+      "bytes": 836,
+      "sha256": "09c3511fe083babc2ce0294c11bfcf68a09c0da82e1835935176ad6f9268c3a0"
+    },
+    {
+      "path": "review/20261230_01_第四颗/provenance.md",
+      "bytes": 1766,
+      "sha256": "972ca06c15b4dda13489c47a771dbc0b87e79064c00e7616abfbc4712ae03fd3"
+    },
+    {
+      "path": "review/20261230_01_第四颗/qa.md",
+      "bytes": 1640,
+      "sha256": "5cecc5f05ec32916f095a7e8d5bf37c0a7b94aaaddc6f5c82c6da784ff944916"
+    },
+    {
+      "path": "review/20261230_01_第四颗/status.txt",
+      "bytes": 10,
+      "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+    }
+  ]
+}
