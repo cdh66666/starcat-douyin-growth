@@ -1,10 +1,18 @@
-"""Inventory this single pending cut. No publication or network side effects."""
+"""Inventory pending media without publication or network access."""
 import json, hashlib
 from pathlib import Path
-root=Path('review/20261230_01_第四颗')
-assert (root/'status.txt').read_text().strip()=='待审核'
-out={'version':'v2','id':root.name,'state':'待审核','published':False,'type':'AI 辅助原创 3D 概念演示','artifacts':[]}
-for name in ('final.mp4','cover.jpg','caption.md','provenance.md','qa.md','status.txt'):
-    path=root/name
-    out['artifacts'].append({'path':path.as_posix(),'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
-Path('manifest.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+from shorts.batch import files
+folders={'20261230_01_第四颗':'v2',**{name:'v1' for name in files.values()}}
+out=[]
+for name,version in folders.items():
+    root=Path('review')/name
+    assert (root/'status.txt').read_text().strip()=='待审核'
+    item={'version':version,'id':name,'state':'待审核','published':False,
+          'type':'AI 辅助原创 3D 概念演示','artifacts':[]}
+    for file in ('final.mp4','cover.jpg','caption.md','provenance.md','qa.md','status.txt'):
+        path=root/file
+        item['artifacts'].append({'path':path.as_posix(),'bytes':path.stat().st_size,
+                                  'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+    assert item['artifacts'][0]['sha256'] in (root/'qa.md').read_text(), 'Review this render before updating the manifest'
+    out.append(item)
+Path('manifest.json').write_text(json.dumps({'episodes':out},ensure_ascii=False,indent=2)+'\n')

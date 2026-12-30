@@ -3,7 +3,12 @@ import hashlib,json,subprocess as sp,re
 from pathlib import Path
 import numpy as np
 from PIL import Image
-root=Path('review/20261230_01_第四颗')
+import sys
+key=sys.argv[1] if len(sys.argv)>1 else None
+if key:
+    from shorts.batch import files,events as cuebook
+root=Path('review')/(files[key] if key else '20261230_01_第四颗')
+duration=16 if key else 17
 video=root/'final.mp4'
 Path("build").mkdir(exist_ok=True)
 def capture(*args):
@@ -13,19 +18,20 @@ v,a=meta['streams']
 assert (v['width'],v['height'],v['codec_name'],v['pix_fmt'],v['avg_frame_rate'])==(1080,1920,'h264','yuv420p','24/1')
 assert (a['codec_name'],a['channels'],a['sample_rate'])==('aac',2,'48000')
 assert abs(float(a['duration'])-float(v['duration']))<1/24
-assert float(meta['format']['duration'])==17
+assert float(meta['format']['duration'])==duration
 assert Image.open(root/'cover.jpg').size==(1080,1920)
 data=capture('ffmpeg','-xerror','-v','error','-i',video,'-vf','scale=144:256','-f','rawvideo','-pix_fmt','rgb24','-')
 frames=np.frombuffer(data,dtype=np.uint8).reshape(-1,256,144,3)
-assert len(frames)==408
+assert len(frames)==duration*24
 levels=frames.mean(axis=(1,2,3))
 assert levels.min()>18
 change=np.abs(np.diff(frames.astype(np.int16),axis=0)).mean(axis=(1,2,3))
 indices=[0,14,31,43,54,62,74,88,104,114,130,149,166,181,198,217,227,239,253,275,291,314,332,352,361,379,391,407]
+if key:indices=np.linspace(0,383,28).round().astype(int)
 board=Image.new('RGB',(144*7,256*4))
 for i,idx in enumerate(indices):
     board.paste(Image.fromarray(frames[idx]),(144*(i%7),256*(i//7)))
-board.save('build/contact.png')
+board.save(f'build/{key or "contact"}.png')
 report=sp.run(['ffmpeg','-hide_banner','-nostats','-xerror','-i',video,'-vf','blackdetect=d=0.04:pix_th=0.10','-af','ebur128=peak=true','-f','null','-'],stderr=sp.PIPE,check=True).stderr.decode()
 assert 'black_start:' not in report
 print(report.split('Summary:')[-1][-890:])
@@ -33,6 +39,7 @@ print('Decoded frames, minimum mean RGB, minimum frame delta, streams starting t
 print('sha256',hashlib.sha256(video.read_bytes()).hexdigest())
 pcm=np.frombuffer(capture('ffmpeg','-v','error','-i',video,'-ac','1','-ar','48000','-f','f32le','-'),np.float32)
 events=[1.22,1.9,2.19,4.69,7.41,8.52,9.84,11.49,13.74,14.55]
+if key:events=cuebook[key]
 for t in events:
     k=round(t*48000)
     block=pcm[k-2400:k+2400].reshape(-1,48)

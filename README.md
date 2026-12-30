@@ -1,5 +1,18 @@
 # 星猫的工位发明｜短片工程
 
+## 新片待审
+
+三条各 16 秒，均为原创三维概念动画。字幕、拟音、封面、镜头来源和本地验收记录随版本保存。没有实机测量结果。
+
+| 封面 | 成片与文案 | 画面 |
+|---|---|---|
+| <img src="review/20261230_02_逃跑闹钟/cover.jpg" width="134" alt="再睡五分钟？它跑了！"> | [再睡五分钟？它跑了！](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/20261230_02_%E9%80%83%E8%B7%91%E9%97%B9%E9%92%9F/final.mp4)<br>[文案](review/20261230_02_逃跑闹钟/caption.md) · [来源](review/20261230_02_逃跑闹钟/provenance.md) · [检查](review/20261230_02_逃跑闹钟/qa.md) | 闹钟第二次躲开按键，停到拖鞋旁边。 |
+| <img src="review/20261230_03_不倒咖啡/cover.jpg" width="134" alt="托盘歪了，咖啡能不能自己坐正？"> | [托盘歪了，咖啡能不能自己坐正？](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/20261230_03_%E4%B8%8D%E5%80%92%E5%92%96%E5%95%A1/final.mp4)<br>[文案](review/20261230_03_不倒咖啡/caption.md) · [来源](review/20261230_03_不倒咖啡/provenance.md) · [检查](review/20261230_03_不倒咖啡/qa.md) | 固定杯和悬挂杯在倾斜台上对比。 |
+| <img src="review/20261230_04_沙发夹爪/cover.jpg" width="134" alt="给掉进沙发缝的耳机派一部小电梯"> | [给掉进沙发缝的耳机派一部小电梯](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/20261230_04_%E6%B2%99%E5%8F%91%E5%A4%B9%E7%88%AA/final.mp4)<br>[文案](review/20261230_04_沙发夹爪/caption.md) · [来源](review/20261230_04_沙发夹爪/provenance.md) · [检查](review/20261230_04_沙发夹爪/qa.md) | 从坐垫剖面看到爪尖托住耳机，再送回盒中。 |
+
+
+## 上一条试片
+
 前三颗拧紧了，第四颗却顶在孔边。看侧边推杆怎样把活动螺母送到螺丝正下方。
 
 [观看或下载 17 秒试片](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/20261230_01_%E7%AC%AC%E5%9B%9B%E9%A2%97/final.mp4) · [竖版封面](review/20261230_01_第四颗/cover.jpg) · [标题与文案](review/20261230_01_第四颗/caption.md) · [来源](review/20261230_01_第四颗/provenance.md) · [验收记录](review/20261230_01_第四颗/qa.md)
@@ -14,13 +27,22 @@
 
 ```sh
 python3 -m pip install -r requirements.txt
+
+# 新片可单独选择 clock、cup 或 bud
+id=clock
+bash tools/shorts/render.sh "$id"
+bash tools/shorts/finish.sh "$id"
+bash tools/shorts/verify.sh "$id"
+
+# 第四颗
 bash tools/render.sh
 bash tools/finish.sh
 python3 tools/check.py
 python3 tools/play.py
 ```
 
-- render.sh 编译 scene.cpp，生成 408 帧 1080×1920 RGB 中间视频。预留约 1 GB 临时空间。
+- 新片每条 384 帧，使用独立模型、动作及机位。仅检查已下载的成片可直接运行 verify.sh。所有命令从项目根目录执行。
+- 上一条的 render.sh 编译 scene.cpp，生成 408 帧 1080×1920 RGB 中间视频。预留约 1 GB 临时空间。
 - finish.sh 调用同一渲染器输出独立封面机位，再合成机械拟音和字幕，导出 H.264/AAC。字体、编译器和编码器版本可能影响输出哈希。
 - check.py 通过 FFmpeg 解码、检查帧数、暗帧、封面和响度，生成 build/contact.png。play.py 通过仅本机可访问的临时服务播放单一 MP4，并输出时长、尺寸、音频解码字节数、总帧、掉帧。两项测试也能直接对仓库里的成片运行。
 - 重新渲染后按 [验收标准](ACCEPTANCE.md) 复查，运行 `python3 tools/manifest.py` 更新 [清单](manifest.json)，重新提交审核。详见 [待办](BACKLOG.md) 和 [协作约定](AGENTS.md)。

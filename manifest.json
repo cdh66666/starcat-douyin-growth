@@ -1,39 +1,160 @@
 {
-  "version": "v2",
-  "id": "20261230_01_第四颗",
-  "state": "待审核",
-  "published": false,
-  "type": "AI 辅助原创 3D 概念演示",
-  "artifacts": [
+  "episodes": [
     {
-      "path": "review/20261230_01_第四颗/final.mp4",
-      "bytes": 16366456,
-      "sha256": "01038489b1098a7c779074470b31c88092a477ffcf0e3601e1e69fdcf3d97e78"
+      "version": "v2",
+      "id": "20261230_01_第四颗",
+      "state": "待审核",
+      "published": false,
+      "type": "AI 辅助原创 3D 概念演示",
+      "artifacts": [
+        {
+          "path": "review/20261230_01_第四颗/final.mp4",
+          "bytes": 16366456,
+          "sha256": "01038489b1098a7c779074470b31c88092a477ffcf0e3601e1e69fdcf3d97e78"
+        },
+        {
+          "path": "review/20261230_01_第四颗/cover.jpg",
+          "bytes": 519599,
+          "sha256": "1e17803da000cd1327097e522c50c66cd5d47ac8447b8c0dc982484b00b108ab"
+        },
+        {
+          "path": "review/20261230_01_第四颗/caption.md",
+          "bytes": 796,
+          "sha256": "b9010773dee51dd92abb53baf685e211508b35715bb6f8fc53e823e553bd94b3"
+        },
+        {
+          "path": "review/20261230_01_第四颗/provenance.md",
+          "bytes": 2044,
+          "sha256": "c6fca9aff472fda3522faca30e7d8788090180b42a22b7b8e2b05c87a5ac0598"
+        },
+        {
+          "path": "review/20261230_01_第四颗/qa.md",
+          "bytes": 1801,
+          "sha256": "5bb1c8193c7d00454be0911c91ca73099df483cd14e688a539c813892d1ec83a"
+        },
+        {
+          "path": "review/20261230_01_第四颗/status.txt",
+          "bytes": 10,
+          "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+        }
+      ]
     },
     {
-      "path": "review/20261230_01_第四颗/cover.jpg",
-      "bytes": 519599,
-      "sha256": "1e17803da000cd1327097e522c50c66cd5d47ac8447b8c0dc982484b00b108ab"
+      "version": "v1",
+      "id": "20261230_02_逃跑闹钟",
+      "state": "待审核",
+      "published": false,
+      "type": "AI 辅助原创 3D 概念演示",
+      "artifacts": [
+        {
+          "path": "review/20261230_02_逃跑闹钟/final.mp4",
+          "bytes": 12174536,
+          "sha256": "59564a483440a111821d343e363a6a80a400182dc2020bb68d52ef15d9690e0c"
+        },
+        {
+          "path": "review/20261230_02_逃跑闹钟/cover.jpg",
+          "bytes": 505525,
+          "sha256": "0961e844eda3db31e02d583feb5bc25cb697e7b9e810782aa5cf49f4cf36e8ad"
+        },
+        {
+          "path": "review/20261230_02_逃跑闹钟/caption.md",
+          "bytes": 526,
+          "sha256": "fa52367050fcbfb615f4aff67c6db381299239a934f82ee651ef35738529320e"
+        },
+        {
+          "path": "review/20261230_02_逃跑闹钟/provenance.md",
+          "bytes": 1297,
+          "sha256": "56321324cccdb1c216a08c12d70e6d8601174bd3616421f3be0c1b98da3b6525"
+        },
+        {
+          "path": "review/20261230_02_逃跑闹钟/qa.md",
+          "bytes": 1266,
+          "sha256": "961cb0792160117eeeb2b0a846950973ff4aa8ef779bbb5e6f616395b6271dea"
+        },
+        {
+          "path": "review/20261230_02_逃跑闹钟/status.txt",
+          "bytes": 10,
+          "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+        }
+      ]
     },
     {
-      "path": "review/20261230_01_第四颗/caption.md",
-      "bytes": 796,
-      "sha256": "b9010773dee51dd92abb53baf685e211508b35715bb6f8fc53e823e553bd94b3"
+      "version": "v1",
+      "id": "20261230_03_不倒咖啡",
+      "state": "待审核",
+      "published": false,
+      "type": "AI 辅助原创 3D 概念演示",
+      "artifacts": [
+        {
+          "path": "review/20261230_03_不倒咖啡/final.mp4",
+          "bytes": 11218531,
+          "sha256": "82ddfc22146569cae724c216893212a4e558dcf8ad3f58d12100f99c9663274a"
+        },
+        {
+          "path": "review/20261230_03_不倒咖啡/cover.jpg",
+          "bytes": 513651,
+          "sha256": "e0337dfc9e4446f99b8f66a8c25d40b3df13d7c85da0e039e225bd56d02c8cbb"
+        },
+        {
+          "path": "review/20261230_03_不倒咖啡/caption.md",
+          "bytes": 595,
+          "sha256": "398d7a3cb7fa81793e8c5c2efa7c6ea8ff7ea5b3b8e9ed023763eda02de72e98"
+        },
+        {
+          "path": "review/20261230_03_不倒咖啡/provenance.md",
+          "bytes": 1386,
+          "sha256": "9ff2d44579cc5a369b488eb768d3812a71c2e3815008d6a879d95475ae9b14db"
+        },
+        {
+          "path": "review/20261230_03_不倒咖啡/qa.md",
+          "bytes": 1236,
+          "sha256": "f7d7fa60862245562c4bbaba9150df582b6d1e12c6e4f8c11a421265e97d3249"
+        },
+        {
+          "path": "review/20261230_03_不倒咖啡/status.txt",
+          "bytes": 10,
+          "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+        }
+      ]
     },
     {
-      "path": "review/20261230_01_第四颗/provenance.md",
-      "bytes": 2044,
-      "sha256": "c6fca9aff472fda3522faca30e7d8788090180b42a22b7b8e2b05c87a5ac0598"
-    },
-    {
-      "path": "review/20261230_01_第四颗/qa.md",
-      "bytes": 1801,
-      "sha256": "5bb1c8193c7d00454be0911c91ca73099df483cd14e688a539c813892d1ec83a"
-    },
-    {
-      "path": "review/20261230_01_第四颗/status.txt",
-      "bytes": 10,
-      "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+      "version": "v1",
+      "id": "20261230_04_沙发夹爪",
+      "state": "待审核",
+      "published": false,
+      "type": "AI 辅助原创 3D 概念演示",
+      "artifacts": [
+        {
+          "path": "review/20261230_04_沙发夹爪/final.mp4",
+          "bytes": 12508501,
+          "sha256": "ff33c5755f94e51c96842bced96871672a50e5fe749b9757cc8309b511dabf51"
+        },
+        {
+          "path": "review/20261230_04_沙发夹爪/cover.jpg",
+          "bytes": 492797,
+          "sha256": "30e8e4e0a18a30ce9ca38d6cc659b061ae0eaa8633baa7d83c37d7de5b51d9ae"
+        },
+        {
+          "path": "review/20261230_04_沙发夹爪/caption.md",
+          "bytes": 658,
+          "sha256": "476d5acb68a431b748ac2def5727bffb822be8b4945436fac81b2544dcab6127"
+        },
+        {
+          "path": "review/20261230_04_沙发夹爪/provenance.md",
+          "bytes": 1447,
+          "sha256": "fb4a7336447249fd5ed8e0ec2ecf10b6c898d4c66411af27799fe4e094f3c590"
+        },
+        {
+          "path": "review/20261230_04_沙发夹爪/qa.md",
+          "bytes": 1179,
+          "sha256": "3b78ec436c9bfa57a198591fe7b16c34f7279c73e8fc06eadc8415915d42ec62"
+        },
+        {
+          "path": "review/20261230_04_沙发夹爪/status.txt",
+          "bytes": 10,
+          "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+        }
+      ]
     }
   ]
 }

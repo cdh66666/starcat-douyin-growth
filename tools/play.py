@@ -4,7 +4,9 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from threading import Thread
 from playwright.sync_api import sync_playwright
 import shutil
-video=Path('review/20261230_01_第四颗/final.mp4')
+import sys
+video=Path(sys.argv[1]) if len(sys.argv)>1 else Path('review/20261230_01_第四颗/final.mp4')
+duration=int(sys.argv[2]) if len(sys.argv)>2 else 17
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path!='/final.mp4':
@@ -36,6 +38,6 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
       });
     }''')
     print(result)
-    assert result[0:3]==[17,1080,1920] and result[3]>0 and result[4]>=408
+    assert result[0:3]==[duration,1080,1920] and result[3]>0 and result[4]>=duration*24
     browser.close()
     server.shutdown()

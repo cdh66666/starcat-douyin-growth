@@ -590,8 +590,17 @@ V tone(V a, float v) {
   }
   return a;
 }
+#ifdef SHORT_STAGE
+#include "shorts/common.h"
+#include SHORT_STAGE
+#endif
 void render(float t, int w, int samples) {
+#ifdef SHORT_STAGE
+  p.clear(); n.clear(); faces.clear(); m.clear();
+  auto cam = episode(t);
+#else
   auto cam = stage(t);
+#endif
   build();
   int h = w * 16 / 9;
   float dist = cam.width * 2.68;
