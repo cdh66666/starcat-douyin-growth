@@ -1,4 +1,18 @@
-# 星猫造物局｜三维工程实验
+# 星猫造物局｜星猫机械城
+
+[东岸同机位对照图](world/east-bank.jpg) · [场景复现与跨集衔接](world/README.md) · [可读资产数据](world/city.json)
+
+百米试验桥通了。一号带着上集取回的红工具箱，赶到东岸刚加入场景的维修楼。电梯停运，午饭怎么上 20 楼？
+
+## EXP. 02 · 四个吸盘，能把你的外卖送上20楼吗？
+
+电梯停运。送餐车沿玻璃爬升，四盏密封灯都亮着，车却往下滑。第二次卡在 19 楼，只有一只脚亮红灯。这两次出了什么不同的问题？
+
+[59 秒普通话原片](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/EXP02_%E5%9B%9B%E5%90%B8%E7%9B%98%E9%80%81%E9%A4%90%E8%BD%A6/final.mp4) · [1080p 轻量版](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/EXP02_%E5%9B%9B%E5%90%B8%E7%9B%98%E9%80%81%E9%A4%90%E8%BD%A6/light.mp4) · [故事板](review/EXP02_四吸盘送餐车/storyboard.jpg) · [竖版封面](review/EXP02_四吸盘送餐车/cover.jpg) · [3∶4](review/EXP02_四吸盘送餐车/cover-3x4.jpg) · [4∶3](review/EXP02_四吸盘送餐车/cover-4x3.jpg) · [标题与文案](review/EXP02_四吸盘送餐车/caption.md) · [依据和素材](review/EXP02_四吸盘送餐车/provenance.md) · [验收](review/EXP02_四吸盘送餐车/qa.md)
+
+<img src="review/EXP02_四吸盘送餐车/cover-4x3.jpg" width="500" alt="四个吸盘的送餐车沿着通透的试验墙向上爬">
+
+本集待审核。AI 生成，三维虚构工程实验，未经实机验证。
 
 ## EXP. 01 · 如果机械臂能伸到 100 米外，还要轮子吗？
 
@@ -48,8 +62,26 @@
 ```sh
 python3 -m pip install -r requirements.txt
 
-# 工程实验 01。初始化仅安装离线语音依赖与核验模型，建议先建立虚拟环境
+# 工程实验共用离线语音依赖和权重，建议先建立虚拟环境
 bash tools/reach/bootstrap.sh
+
+# 工程实验 02
+python3 tools/grip/voice.py
+python3 tools/grip/mix.py
+bash tools/grip/render.sh
+bash tools/city/render.sh
+python3 tools/city/map.py
+python3 tools/grip/encode.py
+bash tools/grip/light.sh
+python3 tools/grip/preview.py
+cp build/grip/preview/Starcat-City02-storyboard.jpg review/EXP02_四吸盘送餐车/storyboard.jpg
+python3 tools/check.py grip
+python3 tools/check.py grip-light
+python3 tools/grip/compare.py
+python3 tools/play.py review/EXP02_四吸盘送餐车/final.mp4 59
+python3 tools/play.py review/EXP02_四吸盘送餐车/light.mp4 59
+
+# 工程实验 01
 python3 tools/reach/voice.py
 python3 tools/reach/mix.py
 bash tools/reach/render.sh

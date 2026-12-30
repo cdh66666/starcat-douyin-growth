@@ -2,6 +2,67 @@
   "episodes": [
     {
       "version": "v1",
+      "id": "EXP02_四吸盘送餐车",
+      "state": "待审核",
+      "published": false,
+      "approved": false,
+      "submitted": false,
+      "type": "AI 生成三维虚构工程实验",
+      "artifacts": [
+        {
+          "path": "review/EXP02_四吸盘送餐车/final.mp4",
+          "bytes": 64204237,
+          "sha256": "32ddfb25309fe693b35b91ed81fb10098b3eb580f80e70275b63ce19461ead68"
+        },
+        {
+          "path": "review/EXP02_四吸盘送餐车/cover.jpg",
+          "bytes": 683741,
+          "sha256": "c9887f71f4f28dadae4fe447a4f82d46dcda63e9f73dea765dc0ee46fe3ef4af"
+        },
+        {
+          "path": "review/EXP02_四吸盘送餐车/caption.md",
+          "bytes": 1031,
+          "sha256": "ce2794117a57e2ba3be61311b7c9adff9935b2c0248b521b26208977f3ecee0e"
+        },
+        {
+          "path": "review/EXP02_四吸盘送餐车/provenance.md",
+          "bytes": 4659,
+          "sha256": "93dbd6263ff651c9ef48ed3ac2cfe6ff95dc25a418d72e27b37d0e8b2bcb686c"
+        },
+        {
+          "path": "review/EXP02_四吸盘送餐车/qa.md",
+          "bytes": 3708,
+          "sha256": "117162ee9f6635a85f57a79ee2f8932dc19144c7bae5c2ad307403a979a3d22f"
+        },
+        {
+          "path": "review/EXP02_四吸盘送餐车/status.txt",
+          "bytes": 10,
+          "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+        },
+        {
+          "path": "review/EXP02_四吸盘送餐车/storyboard.jpg",
+          "bytes": 1764551,
+          "sha256": "ad1a31caf81c2e209c9a886ef3b4a62c482f2b9f9d8516341632efde89797c5a"
+        },
+        {
+          "path": "review/EXP02_四吸盘送餐车/light.mp4",
+          "bytes": 18774273,
+          "sha256": "a1dcd76595f7ff3691ea72cf80dc92d89a7e3c179ef61245ce6b951535636092"
+        },
+        {
+          "path": "review/EXP02_四吸盘送餐车/cover-3x4.jpg",
+          "bytes": 586822,
+          "sha256": "0bd90fe2872c2bc2ef5099bcadf3e156b224f955adcbe36fce212be1a25a85f7"
+        },
+        {
+          "path": "review/EXP02_四吸盘送餐车/cover-4x3.jpg",
+          "bytes": 283426,
+          "sha256": "4ca1caf4ab0ad61d1fa94566d2e884616efc642f0ce4d5e4e7ac3fd3164d653e"
+        }
+      ]
+    },
+    {
+      "version": "v1",
       "id": "EXP01_百米机械臂",
       "state": "已获批准、已提交、平台审核中",
       "published": null,
