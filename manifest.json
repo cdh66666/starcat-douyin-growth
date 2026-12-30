@@ -3,8 +3,10 @@
     {
       "version": "v1",
       "id": "EXP01_百米机械臂",
-      "state": "待审核",
-      "published": false,
+      "state": "已获批准、已提交、平台审核中",
+      "published": null,
+      "approved": true,
+      "submitted": true,
       "type": "AI 生成三维虚构工程实验",
       "artifacts": [
         {
@@ -29,13 +31,13 @@
         },
         {
           "path": "review/EXP01_百米机械臂/qa.md",
-          "bytes": 2682,
-          "sha256": "39e07a485c420ab63c4a2138f2f28f742e4a1671b98074f2a369b2ff292bb983"
+          "bytes": 2676,
+          "sha256": "bfe059381d3480ca5f4ea3d89590036d9df909892e039eaa86d95dbd9ff86eb7"
         },
         {
           "path": "review/EXP01_百米机械臂/status.txt",
-          "bytes": 10,
-          "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+          "bytes": 43,
+          "sha256": "47b0aa19183c201a7a94115bc60efa0b0dd87482946a7b4c4b5f33f8bff447c6"
         },
         {
           "path": "review/EXP01_百米机械臂/storyboard.jpg",
@@ -49,6 +51,8 @@
       "id": "S01E01_最后一颗鱼丸",
       "state": "待审核",
       "published": false,
+      "approved": false,
+      "submitted": false,
       "type": "AI 原创动态漫画",
       "artifacts": [
         {
@@ -88,6 +92,8 @@
       "id": "20261230_01_第四颗",
       "state": "待审核",
       "published": false,
+      "approved": false,
+      "submitted": false,
       "type": "AI 辅助原创 3D 概念演示",
       "artifacts": [
         {
@@ -127,6 +133,8 @@
       "id": "20261230_02_逃跑闹钟",
       "state": "待审核",
       "published": false,
+      "approved": false,
+      "submitted": false,
       "type": "AI 辅助原创 3D 概念演示",
       "artifacts": [
         {
@@ -166,6 +174,8 @@
       "id": "20261230_03_不倒咖啡",
       "state": "待审核",
       "published": false,
+      "approved": false,
+      "submitted": false,
       "type": "AI 辅助原创 3D 概念演示",
       "artifacts": [
         {
@@ -205,6 +215,8 @@
       "id": "20261230_04_沙发夹爪",
       "state": "待审核",
       "published": false,
+      "approved": false,
+      "submitted": false,
       "type": "AI 辅助原创 3D 概念演示",
       "artifacts": [
         {
