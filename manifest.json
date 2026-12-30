@@ -40,7 +40,7 @@
       ]
     },
     {
-      "version": "v1",
+      "version": "v2",
       "id": "20261230_02_逃跑闹钟",
       "state": "待审核",
       "published": false,
@@ -48,28 +48,28 @@
       "artifacts": [
         {
           "path": "review/20261230_02_逃跑闹钟/final.mp4",
-          "bytes": 12174536,
-          "sha256": "59564a483440a111821d343e363a6a80a400182dc2020bb68d52ef15d9690e0c"
+          "bytes": 12342645,
+          "sha256": "df9415f27735bc98679e98af8d46aefcb241eee1f0b48ef1fe6c37516b955bce"
         },
         {
           "path": "review/20261230_02_逃跑闹钟/cover.jpg",
-          "bytes": 505525,
-          "sha256": "0961e844eda3db31e02d583feb5bc25cb697e7b9e810782aa5cf49f4cf36e8ad"
+          "bytes": 535737,
+          "sha256": "99e36ed34b1dfae91ad2e2f5eb1aaff5ea2c48b44ad09c4b891d88cd7a33508c"
         },
         {
           "path": "review/20261230_02_逃跑闹钟/caption.md",
-          "bytes": 526,
-          "sha256": "fa52367050fcbfb615f4aff67c6db381299239a934f82ee651ef35738529320e"
+          "bytes": 530,
+          "sha256": "dbc2fd07031b7f9bd4a732f2b479e601471220e5b80e66ef6ed76279cec27a88"
         },
         {
           "path": "review/20261230_02_逃跑闹钟/provenance.md",
-          "bytes": 1297,
-          "sha256": "56321324cccdb1c216a08c12d70e6d8601174bd3616421f3be0c1b98da3b6525"
+          "bytes": 1374,
+          "sha256": "03b18a36e2516939403bd258b2c2744bc81f248589fe2b4ac5f105bda99459ee"
         },
         {
           "path": "review/20261230_02_逃跑闹钟/qa.md",
-          "bytes": 1266,
-          "sha256": "961cb0792160117eeeb2b0a846950973ff4aa8ef779bbb5e6f616395b6271dea"
+          "bytes": 1219,
+          "sha256": "112123bfc7bc58cb08860731f4ebac592b3770069cf4024a04dc744fcdc6f29f"
         },
         {
           "path": "review/20261230_02_逃跑闹钟/status.txt",
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "version": "v1",
+      "version": "v2",
       "id": "20261230_03_不倒咖啡",
       "state": "待审核",
       "published": false,
@@ -87,28 +87,28 @@
       "artifacts": [
         {
           "path": "review/20261230_03_不倒咖啡/final.mp4",
-          "bytes": 11218531,
-          "sha256": "82ddfc22146569cae724c216893212a4e558dcf8ad3f58d12100f99c9663274a"
+          "bytes": 13243003,
+          "sha256": "1adb3626c79e038d0db7bd25b999038b91bcfd672fa65f5ff29abbdd4d5e41d9"
         },
         {
           "path": "review/20261230_03_不倒咖啡/cover.jpg",
-          "bytes": 513651,
-          "sha256": "e0337dfc9e4446f99b8f66a8c25d40b3df13d7c85da0e039e225bd56d02c8cbb"
+          "bytes": 473484,
+          "sha256": "0a7183d567d17996223925a32cef2841a4054e3e1eb70a3ff0ff73e8ecc7e96a"
         },
         {
           "path": "review/20261230_03_不倒咖啡/caption.md",
-          "bytes": 595,
-          "sha256": "398d7a3cb7fa81793e8c5c2efa7c6ea8ff7ea5b3b8e9ed023763eda02de72e98"
+          "bytes": 608,
+          "sha256": "66fa8fa5b471621d157c5443616a489fd2f791a4d956ffaa073ba62797f30e3f"
         },
         {
           "path": "review/20261230_03_不倒咖啡/provenance.md",
-          "bytes": 1386,
-          "sha256": "9ff2d44579cc5a369b488eb768d3812a71c2e3815008d6a879d95475ae9b14db"
+          "bytes": 1537,
+          "sha256": "ab28a4dcc4dea52153b15aa1cd4c5e0806bc17541c9854ffab170170d42a389c"
         },
         {
           "path": "review/20261230_03_不倒咖啡/qa.md",
-          "bytes": 1236,
-          "sha256": "f7d7fa60862245562c4bbaba9150df582b6d1e12c6e4f8c11a421265e97d3249"
+          "bytes": 1255,
+          "sha256": "403c1bad3cf2c3a5d114210437faf5e7b6d62d4f150eb41eff591577395f0cc7"
         },
         {
           "path": "review/20261230_03_不倒咖啡/status.txt",
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "version": "v1",
+      "version": "v2",
       "id": "20261230_04_沙发夹爪",
       "state": "待审核",
       "published": false,
@@ -126,28 +126,28 @@
       "artifacts": [
         {
           "path": "review/20261230_04_沙发夹爪/final.mp4",
-          "bytes": 12508501,
-          "sha256": "ff33c5755f94e51c96842bced96871672a50e5fe749b9757cc8309b511dabf51"
+          "bytes": 14218250,
+          "sha256": "491be4cb7ed2a2a4e220c44520f42d09b52cb4ef334f4179528273ceba75a908"
         },
         {
           "path": "review/20261230_04_沙发夹爪/cover.jpg",
-          "bytes": 492797,
-          "sha256": "30e8e4e0a18a30ce9ca38d6cc659b061ae0eaa8633baa7d83c37d7de5b51d9ae"
+          "bytes": 467493,
+          "sha256": "a3a0b220c1ab7a4897607890e2b50a99801c6979beedecb79d3e71ae96098e52"
         },
         {
           "path": "review/20261230_04_沙发夹爪/caption.md",
-          "bytes": 658,
-          "sha256": "476d5acb68a431b748ac2def5727bffb822be8b4945436fac81b2544dcab6127"
+          "bytes": 534,
+          "sha256": "e969ab49c61ee0a15db27bb7bd149549ca32cd20abf50d9753b996f35606880b"
         },
         {
           "path": "review/20261230_04_沙发夹爪/provenance.md",
-          "bytes": 1447,
-          "sha256": "fb4a7336447249fd5ed8e0ec2ecf10b6c898d4c66411af27799fe4e094f3c590"
+          "bytes": 1492,
+          "sha256": "6b059f8414476984f977df89f8e45cffe7e81c67db0fcafdb6a2420cd81085c0"
         },
         {
           "path": "review/20261230_04_沙发夹爪/qa.md",
-          "bytes": 1179,
-          "sha256": "3b78ec436c9bfa57a198591fe7b16c34f7279c73e8fc06eadc8415915d42ec62"
+          "bytes": 1310,
+          "sha256": "8cd2ff32e4fa6463cceb9b6ef4c6cdf49d276b62c1636b0d67d4248e205495a7"
         },
         {
           "path": "review/20261230_04_沙发夹爪/status.txt",

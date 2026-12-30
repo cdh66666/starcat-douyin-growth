@@ -1,14 +1,14 @@
 # 星猫的工位发明｜短片工程
 
-## 新片待审
+## 三条短片 v2 · 待审
 
 三条各 16 秒，均为原创三维概念动画。字幕、拟音、封面、镜头来源和本地验收记录随版本保存。没有实机测量结果。
 
 | 封面 | 成片与文案 | 画面 |
 |---|---|---|
-| <img src="review/20261230_02_逃跑闹钟/cover.jpg" width="134" alt="再睡五分钟？它跑了！"> | [再睡五分钟？它跑了！](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/20261230_02_%E9%80%83%E8%B7%91%E9%97%B9%E9%92%9F/final.mp4)<br>[文案](review/20261230_02_逃跑闹钟/caption.md) · [来源](review/20261230_02_逃跑闹钟/provenance.md) · [检查](review/20261230_02_逃跑闹钟/qa.md) | 闹钟第二次躲开按键，停到拖鞋旁边。 |
-| <img src="review/20261230_03_不倒咖啡/cover.jpg" width="134" alt="托盘歪了，咖啡能不能自己坐正？"> | [托盘歪了，咖啡能不能自己坐正？](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/20261230_03_%E4%B8%8D%E5%80%92%E5%92%96%E5%95%A1/final.mp4)<br>[文案](review/20261230_03_不倒咖啡/caption.md) · [来源](review/20261230_03_不倒咖啡/provenance.md) · [检查](review/20261230_03_不倒咖啡/qa.md) | 固定杯和悬挂杯在倾斜台上对比。 |
-| <img src="review/20261230_04_沙发夹爪/cover.jpg" width="134" alt="给掉进沙发缝的耳机派一部小电梯"> | [给掉进沙发缝的耳机派一部小电梯](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/20261230_04_%E6%B2%99%E5%8F%91%E5%A4%B9%E7%88%AA/final.mp4)<br>[文案](review/20261230_04_沙发夹爪/caption.md) · [来源](review/20261230_04_沙发夹爪/provenance.md) · [检查](review/20261230_04_沙发夹爪/qa.md) | 从坐垫剖面看到爪尖托住耳机，再送回盒中。 |
+| <img src="review/20261230_02_逃跑闹钟/cover.jpg" width="134" alt="贪睡键只给按一次，第二次它跑了"> | [贪睡键只给按一次，第二次它跑了](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/20261230_02_%E9%80%83%E8%B7%91%E9%97%B9%E9%92%9F/final.mp4)<br>[文案](review/20261230_02_逃跑闹钟/caption.md) · [来源](review/20261230_02_逃跑闹钟/provenance.md) · [检查](review/20261230_02_逃跑闹钟/qa.md) | 手按下贪睡键。五分钟后闹钟跑到拖鞋边，等主人穿好鞋才按得着。 |
+| <img src="review/20261230_03_不倒咖啡/cover.jpg" width="134" alt="托盘一样歪，哪杯咖啡会洒？"> | [托盘一样歪，哪杯咖啡会洒？](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/20261230_03_%E4%B8%8D%E5%80%92%E5%92%96%E5%95%A1/final.mp4)<br>[文案](review/20261230_03_不倒咖啡/caption.md) · [来源](review/20261230_03_不倒咖啡/provenance.md) · [检查](review/20261230_03_不倒咖啡/qa.md) | 第 12 秒上下同框，同机位对照固定杯座和悬挂杯托。只演示倾斜。 |
+| <img src="review/20261230_04_沙发夹爪/cover.jpg" width="134" alt="耳机掉进沙发缝，手短了这么一截"> | [耳机掉进沙发缝，手短了这么一截](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/20261230_04_%E6%B2%99%E5%8F%91%E5%A4%B9%E7%88%AA/final.mp4)<br>[文案](review/20261230_04_沙发夹爪/caption.md) · [来源](review/20261230_04_沙发夹爪/provenance.md) · [检查](review/20261230_04_沙发夹爪/qa.md) | 手指够不到，软爪从两侧降到耳机下方再收拢，送回空槽。 |
 
 
 ## 上一条试片

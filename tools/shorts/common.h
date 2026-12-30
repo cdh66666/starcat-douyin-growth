@@ -88,3 +88,58 @@ void windowWall(float y, Mat wall, Mat skycolor) {
     box({x, y - .35f, 1.94}, {9.8, .8, .33}, ivory, .07);
   }
 }
+
+// Stylized hand rig, local origin on the index fingertip. The other fingers
+// fold at both knuckles. A narrow nail and sweater cuff show the orientation.
+void fingerBone(V a, V b, float r0, float r1, Mat c) {
+  V k = (b - a).norm(), right = k.cross(fabsf(k.y) > .92 ? X : Y).norm(),
+    up = k.cross(right);
+  V last = right;
+  for (int j = 1; j <= 24; j++) {
+    V next = right * cosf(j * tau / 24) + up * sinf(j * tau / 24);
+    quad(a + last * r0, a + next * r0, b + next * r1, b + last * r1, c, last,
+         next, next, last);
+    last = next;
+  }
+  orb(a, W * r0, c, 20);
+  orb(b, W * r1, c, 20);
+}
+void pointHand(V tip, float scale, float bend, Mat sleeve) {
+  int start = p.size();
+  Mat skin{{.92, .456, .252}, .02, 28}, nail{{1, .649, .494}, .015, 38},
+      crease{{.63, .221, .105}, .02, 19};
+  V a{0, 0, .298}, b{0, .031f, 1.14f}, c{-.04f, .22f, 1.98f},
+      d{-.19f, .58f, 2.79f};
+  fingerBone(a, b, .298, .316, skin);
+  fingerBone(b, c, .316, .343, skin);
+  fingerBone(c, d, .343, .39, skin);
+  orb({0, -.285, .53}, {.224, .045, .312}, nail, 32);
+  for (int i = 0; i < 2; i++)
+    orb({0, -.282f, 1.059f + i * .103f}, {.165, .009, .012}, crease, 16);
+  // Knuckles turn away from the camera toward the sleeper's wrist.
+  orb({-.98f, .987f, 3.448f}, {1.42, .72, 1.16}, skin);
+  for (int i = 0; i < 3; i++) {
+    float x = -.81f - .60f * i;
+    V A{x, .179f, 2.47f + .158f * i}, B{x + .074f, -.025f, 3.09f + .096f * i},
+        C{x + .121f, .604f, 3.615f}, D{x, .695f, 2.63f + .11f * i};
+    fingerBone(B, C, .333 - .022 * i, .37 - .028 * i, skin);
+    fingerBone(A, B, .323 - .023 * i, .333 - .022 * i, skin);
+    fingerBone(A, D, .314 - .024 * i, .27 - .022 * i, skin);
+    orb(B + V{.021f, -.308f + .021f * i, .038f},
+        {.193f - .011f * i, .027f, .167f}, nail, 16);
+  }
+  fingerBone({.06, 1.1, 3.77}, {.556, 1.02, 3.08}, .454, .392, skin);
+  fingerBone({.556, 1.02, 3.08}, {.598, .58, 2.67}, .392, .30, skin);
+  orb({.612, .293, 2.684}, {.182, .038, .216}, nail, 16);
+  fingerBone({-.99, 1.3, 3.74}, {-1.05, 2.08, 4.57}, .84, .89, skin);
+  V wrist{-1.05, 2.08, 4.57};
+  int cuff = p.size();
+  cyl(wrist + Z * 13.43, 1.169, 27.1, sleeve, .223);
+  for (float z : {-.07f, .11f, .28f, .46f})
+    cyl(wrist + Z * z, 1.19, .16, z > .38 ? ivory : sleeve, .045);
+  rotateSince(cuff, wrist, -.82, true);
+  for (int j = start; j < (int)p.size(); j++) {
+    p[j] = tip + turnY(p[j] * scale, bend);
+    n[j] = turnY(n[j], bend);
+  }
+}

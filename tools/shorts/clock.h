@@ -27,18 +27,42 @@ void slippers(V c, Mat color, float spin) {
     n[j] = spinV(n[j]);
   }
 }
+// Sock toes slide underneath the slipper vamp. The heel remains visible.
+void wakeUp(V center, float into, float spin) {
+  if (into <= 0)
+    return;
+  V o = center + V{0, -4.7f * (1 - into), 2.98f * (1 - into)};
+  int st = p.size();
+  V ankle = o - Y * 1.51;
+  orb(o - Y * .943f + Z * .86, {.835, 1.42, .446}, ivory);
+  orb(ankle + Z * .99, {.767, .774, .62}, ivory);
+  cyl(ankle + Z * 2, .69, 2.05, ivory, .192);
+  for (float z : {1.67f, 1.95f})
+    cyl(ankle + Z * z, .703, .139, coral, .034);
+  cyl(ankle + Z * 13.33, 1.01, 21.62, navy, .226);
+  cyl(ankle + Z * 2.69, 1.021, .36, lilac, .092);
+  for (int k = 0; k < 12; k++) {
+    V w = ankle + polar(tau * k / 12) * 1.002;
+    line(w + Z * 2.97, w + Z * 23.5, .047, lilac);
+  }
+  for (int j = st; j < (int)p.size(); j++) {
+    auto rz = [&](V v) {
+      return polar(spin) * v.x + polar(spin + pi / 2) * v.y + Z * v.z;
+    };
+    p[j] = center + rz(p[j] - center);
+    n[j] = rz(n[j]);
+  }
+}
 Camera episode(float frameTime) {
   bool cover = frameTime >= 16;
-  float t = cover ? 6.45f : frameTime;
-  float run = 6.8 * ease(t, 5.58, 7.43) + 12.2 * ease(t, 7.43, 10.64) +
-              4.3 * ease(t, 11.1, 12.6);
-  float first = bump(t, 1.41, 1.65, 1.75, 2.02),
-        second = bump(t, 6.51, 6.98, 7.16, 7.59);
-  float height = 2.02 + .61 * ease(t, 4.45, 5.42);
+  float t = cover ? 1.0f : frameTime;
+  float run = 7.3 * ease(t, 4.14, 5.87) + 16 * ease(t, 5.87, 9.93);
+  float first =
+      bump(t, .83, 1.02, 1.21, 1.52) + bump(t, 14.02, 14.24, 14.41, 14.68);
+  float height = 2.02 + .61 * ease(t, 3.61, 4.15);
   V o{run, 0, height};
-  float shake = (1 - ease(t, 1.4, 1.56)) + bump(t, 3.7, 3.88, 4.36, 4.6) +
-                ease(t, 12.8, 13.03);
-  bool snooze = t > 1.59 && t < 3.67;
+  float shake = 1 - ease(t, .88, 1.02) + bump(t, 2.78, 2.9, 14.02, 14.18);
+  bool snooze = (t > 1.0 && t < 2.83) || t >= 14.22;
   // The clock's wheels roll by the distance travelled.
   for (float s : {-1.f, 1.f}) {
     V hub{run + s * 1.47f, 0, .842f};
@@ -64,7 +88,7 @@ Camera episode(float frameTime) {
   box(o - Y * 1.024, {4.22, .27, 1.99}, glass, .132);
   Mat glow = snooze ? mint : ice;
   for (int i = 0; i < 4; i++) {
-    int digits[] = {0, 7, 0, t > 1.59 ? 5 : 0};
+    int digits[] = {0, 7, 0, int(clamp((t - 1.90f) * 5.6f, 0.f, 5.f))};
     digit(o + X * (-1.449f + i * .89f + (i >= 2 ? .23f : 0)) - Y * 1.17,
           digits[i], glow);
   }
@@ -82,19 +106,25 @@ Camera episode(float frameTime) {
   }
   cyl(o + Z * 1.28, .649, .169, ink, .034);
   cyl(o + Z * (1.48 - .126 * first), .54, .26, snooze ? mint : coral, .072);
-  // A padded test plunger repeats the same stroke at the old position.
-  float contact = height + 1.61 - .126 * first;
-  float pad = contact + 3.9 * (1 - ease(t, .48, 1.408)) +
-              4.8 * ease(t, 2.02, 2.76) - 4.8 * ease(t, 4.54, 5.44) +
-              1.52 * bump(t, 4.3, 4.75, 5.57, 6.51);
-  pad = pad * (1 - second) + .017 * second;
-  if (t >= 4.5)
-    pad =
-        max(pad, contact + 1.1f * (1 - second)) * (1 - second) + .018 * second;
-  cyl({0, 0, pad + .28f}, .64, .56, navy, .12);
-  cyl({0, 0, pad + .63f}, .67, .17, steel, .039);
-  cyl({0, 0, pad + .84f}, .59, .33, aqua, .055);
-  cyl({0, 0, pad + 6}, .25, 10.1, chrome, .04);
+  // The finger misses on the second try. Finish by pressing for real
+  // only once both feet have reached the slippers.
+  float contact = height + 1.61f - .126f * first;
+  float a = ease(t, .0, .83), b = ease(t, 1.52, 2.18);
+  if (t < 2.25 || cover)
+    pointHand(
+        {-.86f * (1 - a) - .45f * b, 0, contact + 2.57f * (1 - a) + 4.72f * b},
+        1.02, -.215f + .19f * a, lilac);
+  if (t >= 2.25 && t < 6.5) {
+    float r = ease(t, 2.7, 3.77), d = ease(t, 4.65, 5.23);
+    float z = contact + .77f + (1 - r) * 5.86f - 3.95f * d +
+              6.3f * ease(t, 5.4, 6.26);
+    pointHand({-.71f * (1 - r), 0, z}, 1.02, -.11f, lilac);
+  }
+  if (t >= 12.58) {
+    float k = ease(t, 13.03, 14.02), out = ease(t, 14.68, 15.46);
+    pointHand({run + 1.5f * (1 - k + out), 0, contact + 5.66f * (1 - k + out)},
+              1.02, .18f - .18f * k, lilac);
+  }
   floorboards(0, wood);
   windowWall(15, navy, Mat{{.27, .46, .74}, 0, 12, .76});
   for (int i = 0; i < 6; i++) {
@@ -109,34 +139,48 @@ Camera episode(float frameTime) {
   plant({22, 9, 0}, 1.72, ivory);
   slippers({21.68f, -4.36f, 0}, aqua, -.18);
   slippers({24.59f, -4.42f, 0}, aqua, .15);
+
+  wakeUp({21.68f, -4.36f, 0}, ease(t, 10.24, 11.25), -.18f);
+  wakeUp({24.59f, -4.42f, 0}, ease(t, 11.13, 12.14), .15f);
   if (cover)
-    return {o + V{-.55, -.6, .13}, .44, .22, 6.69, 7};
-  if (t < 2.6)
-    return {o + V{0, -.52, .6}, -.39f + .21f * t, .2,
-            6.6f - 1.46f * ease(t, 0, 1.65), 8};
-  if (t < 4.45)
-    return {o - Y * 1.02f, .24f - .21f * (t - 2.6f), .07,
-            4.89f + .4f * ease(t, 3.6, 4.45), 9};
-  if (t < 5.75)
-    return {{run, 0, 1.07}, -.47f + .34f * ease(t, 4.45, 5.75), .075f, 5.4f, 7};
-  if (t < 7.75)
-    return {{run * .45f, 0, 2.55f},
-            .065,
-            .19,
-            8.5f + 3.32f * ease(t, 5.75, 7.25),
+    return {o + V{-.056, -.49, 1.54}, .204, .241, 6.31, 6};
+  if (t < 1.88)
+    return {o + V{0, -.38, 1.1f}, -.36f + .34f * ease(t, 0, 1.88), .204,
+            6.56f - 1.01f * ease(t, 0, 1.21), 5};
+  if (t < 2.95)
+    return {o - Y * 1.16f, .13f - .29f * ease(t, 1.88, 2.95), .012,
+            4.57f + .66f * ease(t, 1.88, 2.95), 7};
+  if (t < 3.68)
+    return {o + Z * 1.16, .31f, .255, 6.8f, 5};
+  if (t < 4.56)
+    return {{run - .21f, 0, 1.65},
+            .32,
+            .084,
+            6.21f + .65f * ease(t, 3.76, 4.56),
+            6};
+  if (t < 6.08)
+    return {{run * .47f - .21f, 0, 2.83},
+            -.043,
+            .195,
+            8.16f + 4.95f * ease(t, 4.56, 5.64),
             5};
-  if (t < 10.75)
-    return {o + V{.26, -.43, -.2}, .68f - .45f * ease(t, 7.75, 10.75), .12,
-            6.93f + .58f * sin(t * 2), 10};
-  if (t < 13.25)
-    return {{run - .54f, -1.89f, 1.23f},
-            -.57f + .61f * ease(t, 10.75, 13.25),
-            .94f,
-            10.48f,
+  if (t < 8.25)
+    return {o + V{.24, -.36, -.36}, .742f - .52f * ease(t, 6.08, 8.25), .124,
+            6.89f + .65f * ease(t, 6.08, 8.25), 8};
+  if (t < 10.25)
+    return {{run + .61f, -1.55f, 1.23f},
+            -.59f + .61f * ease(t, 8.25, 10.25),
+            .885,
+            10.02,
+            6};
+  if (t < 12.73)
+    return {{23.16, -3.77f, 1.68f},
+            1.05f + .058f * ease(t, 10.25, 12.73),
+            .772,
+            11.36f - .66f * ease(t, 10.25, 12.73),
             5};
-  return {{run, -1.87f, 1.98f},
-          .40f - .64f * ease(t, 13.25, 16),
-          .51f,
-          9.28f - 1.94f * ease(t, 13.25, 16),
-          7};
+  if (t < 14.84)
+    return {o + V{-.21, -.44f, 1.23f}, -1.07, .39, 5.70f, 5};
+  return {
+      {23.01, -2.89, 1.74}, -1.11f, .62, 10.51f - .64f * ease(t, 14.84, 16), 5};
 }

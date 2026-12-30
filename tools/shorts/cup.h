@@ -66,19 +66,22 @@ void mug(V o, float tilt, float level, float t, bool swing) {
 }
 Camera episode(float frame) {
   bool cover = frame >= 16;
-  float t = cover ? 10.7f : frame;
-  bool swing = t >= 4;
-  float angle =
-      swing ? (.54f * ease(t, 6.28, 8.09) - 1.11f * ease(t, 8.70, 10.73) +
-               1.08f * ease(t, 11.36, 13.2) - .51f * ease(t, 13.41, 15.47))
-            : .59f * ease(t, .05, 1.49) * (1 - ease(t, 3.03, 3.96));
+  float t = cover ? 8.19f : frame;
+  bool swing = t >= 3.25;
+  // Matched 1:1 A/B motion: same pivot, initial fill, angular keyframes and
+  // lens.
+  float trial = swing ? t - 7 : t;
+  float tilt = .54f * ease(trial, -.11f, .86f);
+  float angle = tilt;
+  if (!swing)
+    angle *= 1 - ease(t, 2.44, 3.22);
+  else
+    angle += .31f * bump(t, 4.04, 5.12, 5.28, 6.6) -
+             1.02f * ease(t, 9.55, 11.23) + .48f * ease(t, 14.17, 15.77);
   float sway =
-      swing ? .052f * sin(6 * (t - 6.26)) * bump(t, 6.26, 6.87, 13.5, 15.96)
-            : angle;
-  V o{0, 0, 0};
-  float height =
-      swing ? .925f
-            : min(.949f, 1.236f - 1.177f * tanf(.59f * ease(t, .05, 1.49)));
+      swing ? .036f * sinf(6 * t) * bump(t, 4.05, 4.86, 14.07, 15.92) : angle;
+  V o{};
+  float height = swing ? .963f : min(.963f, 1.236f - 1.177f * tanf(tilt));
   mug(o, sway, height, t, swing);
   int st = p.size();
   V deck = o - Z * 3.45;
@@ -107,26 +110,33 @@ Camera episode(float frame) {
   rotateSince(st, o, angle);
   // A short stream breaks into ballistic drops at the rim of the rigid cup.
   if (!swing) {
-    for (int j = 0; j < 23; j++) {
-      float born = .78f + .032f * j, dt = t - born;
+    for (int j = 0; j < 18; j++) {
+      float born = .356f + .029f * j, dt = t - born;
       if (dt < 0)
         continue;
-      float q = .59 * ease(born, .05, 1.49);
+      float q = .54 * ease(born, -.11, .86);
       V tip = turnY({1.235f, .047f * sinf(j * 5), 1.26f}, q);
-      V drop = tip + V{1.38f * dt, .17f * sinf(j * 7) * dt,
+      V drop = tip + V{1.60f * dt, .17f * sinf(j * 7) * dt,
                        .45f * dt - 9.8f * dt * dt};
       V local = turnY(drop, -angle);
       if (drop.z >= -5.92f && (local.z >= -3.065f || local.x > 4.39f)) {
-        float radius = .090f + .032f * sinf(j * 2.3f);
+        float radius = .126f + .042f * sinf(j * 2.3f);
+        for (float side : {-1.f, 1.f}) {
+          V d = drop + V{side * .52f * dt,
+                         side * dt * (.66f + .31f * sinf(j * 2.7f)),
+                         dt * (.64f + .5f * sinf(1.71f * j))};
+          if (j % 2 == 0)
+            orb(d, {.049, .049, .067}, crema, 10);
+        }
         orb(drop, {radius, radius, radius * (1 + 2.4f * dt)}, espresso, 16);
       }
     }
-    float k = ease(t, 1.58, 2.74);
+    float k = ease(t, 1.16, 2.00);
     if (k > .01) {
       int begin = p.size();
-      orb({2.84f, 0, -5.982f}, {.86f * k, 1.15f * k, .036}, espresso, 32);
+      orb({3.02f, 0, -5.982f}, {.86f * k, 1.15f * k, .036}, espresso, 32);
       for (int j = 0; j < 11; j++)
-        orb(V{2.84f, 0, -5.983f} + polar(2.4 * j) * 1.17 * k,
+        orb(V{3.02f, 0, -5.983f} + polar(2.4 * j) * 1.17 * k,
             V{.14, .092, .035} * (.71 + .24 * sin(j)), espresso, 12);
     }
   }
@@ -144,36 +154,40 @@ Camera episode(float frame) {
   box({0, 3.81, -2.66}, {1.9, 1.17, 6.18}, aqua, .21);
   cyl({0, 2.99, 0}, .834, 1.46, dark, .067, 44, 0, Y);
   if (cover)
-    return {{0, 0, -.89}, .51, .36, 8.9, 7};
-  if (t < 1.92)
-    return {{.44, 0, .35},
-            .37f - .27f * ease(t, 0, 1.92),
-            .57,
-            4.85f + .96f * ease(t, .65, 1.92),
-            9};
-  if (t < 4)
-    return {
-        {1.03, -.21, -2.49}, .295f + .37f * ease(t, 1.93, 4), .32, 9.28f, 7};
-  if (t < 6.25)
-    return {{0, -1.67, -.18},
-            -.81f + .55f * ease(t, 4, 6.25),
-            .17,
-            4.63f - .76f * ease(t, 4, 6.25),
-            7};
-  if (t < 8.75)
-    return {{0, 0, -.76f},
-            .56f - .57f * ease(t, 6.25, 8.75),
-            .27,
-            9.73f - .93f * ease(t, 6.25, 8.75),
+    return {{.67f, -.14f, -.59}, -.32, .37, 7.98, 8};
+  if ((t < 2.34f) || (t >= 7 && t < 9.34f)) {
+    float k = ease(trial, .64, 2.29);
+    return {{.38f + .115f * k, -.10f, -.11f - 1.12f * k},
+            -.20f + .052f * k,
+            .47f - .23f * k,
+            5.18f + 3.96f * k,
             6};
-  if (t < 11.25)
-    return {
-        {0, -.3, -.94}, -.16f - .37f * ease(t, 8.75, 11.25), .135, 8.84f, 7};
-  if (t < 13.37)
-    return {{0, 0, .72}, -.42f + .76f * ease(t, 11.25, 13.37), .74, 4.66f, 8};
-  return {{0, 0, -1.07},
-          .54f - .28f * ease(t, 13.37, 16),
-          .28,
-          10.3f - 2.14f * ease(t, 13.37, 16),
-          7};
+  }
+  if (t < 3.25)
+    return {{1.93, 0, -3.66}, .52, .34f + .17f * ease(t, 2.34, 3.25), 7.84, 7};
+  if (t < 5.27)
+    return {{0, -2.36, 0},
+            -.68f + .57f * ease(t, 3.25, 5.27),
+            .099,
+            4.17f - 1.01f * ease(t, 3.25, 4.68),
+            7};
+  if (t < 7)
+    return {{0, -.68, -1.89},
+            .54f - .17f * ease(t, 5.27, 7),
+            .034f,
+            5.66f + .81f * ease(t, 5.27, 7),
+            7};
+  if (t < 10.6)
+    return {{0, -.25, -1.1}, .17f, .105f, 9.67f, 6};
+  if (t < 12)
+    return {{0, 0, 1.051},
+            -.27f + .52f * ease(t, 10.6, 12),
+            .685f,
+            3.78f + .35f * ease(t, 10.6, 12),
+            6};
+  return {{0, 0, -1.06},
+          -.58f + .4f * ease(t, 14, 16),
+          .38,
+          8.97f + .84f * ease(t, 14.15, 16),
+          8};
 }

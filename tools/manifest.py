@@ -2,7 +2,7 @@
 import json, hashlib
 from pathlib import Path
 from shorts.batch import files
-folders={'20261230_01_第四颗':'v2',**{name:'v1' for name in files.values()}}
+folders={'20261230_01_第四颗':'v2',**{name:'v2' for name in files.values()}}
 out=[]
 for name,version in folders.items():
     root=Path('review')/name
