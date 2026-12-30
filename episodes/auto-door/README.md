@@ -1,0 +1,1 @@
+# 星猫一分钟：自动门为什么不会夹人？\n\n这是全 AI 概念演示样片，独立成篇，不依赖前集。\n\n- 成片：ChatGPT Library 文件 \`starcat_minute_automatic_door.mp4\`\n- 封面：\`starcat_minute_automatic_door_cover.jpg\`\n- 片长：26 秒\n- 画幅：1080×1920，H.264/AAC\n- 内容：红外光束被遮挡后，控制器让门停止或反转\n- 说明：非实机录像，非量产承诺\n\n本次使用 Blender/Pillow 风格的程序化场景与本地 ffmpeg 合成，未调用付费视频生成或云端导出。\n
