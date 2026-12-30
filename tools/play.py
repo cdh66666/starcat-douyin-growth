@@ -36,6 +36,6 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
       });
     }''')
     print(result)
-    assert result[0:3]==[19,1080,1920] and result[3]>0 and result[4]>=455
+    assert result[0:3]==[17,1080,1920] and result[3]>0 and result[4]>=408
     browser.close()
     server.shutdown()

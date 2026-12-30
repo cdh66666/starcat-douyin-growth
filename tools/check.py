@@ -13,15 +13,15 @@ v,a=meta['streams']
 assert (v['width'],v['height'],v['codec_name'],v['pix_fmt'],v['avg_frame_rate'])==(1080,1920,'h264','yuv420p','24/1')
 assert (a['codec_name'],a['channels'],a['sample_rate'])==('aac',2,'48000')
 assert abs(float(a['duration'])-float(v['duration']))<1/24
-assert float(meta['format']['duration'])==19
+assert float(meta['format']['duration'])==17
 assert Image.open(root/'cover.jpg').size==(1080,1920)
 data=capture('ffmpeg','-xerror','-v','error','-i',video,'-vf','scale=144:256','-f','rawvideo','-pix_fmt','rgb24','-')
 frames=np.frombuffer(data,dtype=np.uint8).reshape(-1,256,144,3)
-assert len(frames)==456
+assert len(frames)==408
 levels=frames.mean(axis=(1,2,3))
 assert levels.min()>18
 change=np.abs(np.diff(frames.astype(np.int16),axis=0)).mean(axis=(1,2,3))
-indices=[0,23,49,66,96,113,134,155,171,190,207,221,233,245,260,271,284,310,329,347,364,384,404,427,444,455]
+indices=[0,14,31,43,54,62,74,88,104,114,130,149,166,181,198,217,227,239,253,275,291,314,332,352,361,379,391,407]
 board=Image.new('RGB',(144*7,256*4))
 for i,idx in enumerate(indices):
     board.paste(Image.fromarray(frames[idx]),(144*(i%7),256*(i//7)))
@@ -31,3 +31,11 @@ assert 'black_start:' not in report
 print(report.split('Summary:')[-1][-890:])
 print('Decoded frames, minimum mean RGB, minimum frame delta, streams starting times',len(frames),levels.min(),change.min(),v['start_time'],a['start_time'])
 print('sha256',hashlib.sha256(video.read_bytes()).hexdigest())
+pcm=np.frombuffer(capture('ffmpeg','-v','error','-i',video,'-ac','1','-ar','48000','-f','f32le','-'),np.float32)
+events=[1.22,1.9,2.19,4.69,7.41,8.52,9.84,11.49,13.74,14.55]
+for t in events:
+    k=round(t*48000)
+    block=pcm[k-2400:k+2400].reshape(-1,48)
+    ms=int(np.mean(block**2,axis=1).argmax())-50
+    print('Mechanical cue',t,'peak offset (ms)',ms)
+    assert abs(ms)<1000/24

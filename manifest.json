@@ -1,5 +1,5 @@
 {
-  "version": "v1",
+  "version": "v2",
   "id": "20261230_01_第四颗",
   "state": "待审核",
   "published": false,
@@ -7,28 +7,28 @@
   "artifacts": [
     {
       "path": "review/20261230_01_第四颗/final.mp4",
-      "bytes": 14665070,
-      "sha256": "a52706665387ecf48013b80d7043da900b4a69dd9cfb4a5bc54d9519160f7f2a"
+      "bytes": 16366456,
+      "sha256": "01038489b1098a7c779074470b31c88092a477ffcf0e3601e1e69fdcf3d97e78"
     },
     {
       "path": "review/20261230_01_第四颗/cover.jpg",
-      "bytes": 489321,
-      "sha256": "74a9603ca87e74b9629dd4c299e492bc4410b89fb44450edb78db5f702e970f0"
+      "bytes": 519599,
+      "sha256": "1e17803da000cd1327097e522c50c66cd5d47ac8447b8c0dc982484b00b108ab"
     },
     {
       "path": "review/20261230_01_第四颗/caption.md",
-      "bytes": 836,
-      "sha256": "09c3511fe083babc2ce0294c11bfcf68a09c0da82e1835935176ad6f9268c3a0"
+      "bytes": 796,
+      "sha256": "b9010773dee51dd92abb53baf685e211508b35715bb6f8fc53e823e553bd94b3"
     },
     {
       "path": "review/20261230_01_第四颗/provenance.md",
-      "bytes": 1766,
-      "sha256": "972ca06c15b4dda13489c47a771dbc0b87e79064c00e7616abfbc4712ae03fd3"
+      "bytes": 2044,
+      "sha256": "c6fca9aff472fda3522faca30e7d8788090180b42a22b7b8e2b05c87a5ac0598"
     },
     {
       "path": "review/20261230_01_第四颗/qa.md",
-      "bytes": 1640,
-      "sha256": "5cecc5f05ec32916f095a7e8d5bf37c0a7b94aaaddc6f5c82c6da784ff944916"
+      "bytes": 1801,
+      "sha256": "5bb1c8193c7d00454be0911c91ca73099df483cd14e688a539c813892d1ec83a"
     },
     {
       "path": "review/20261230_01_第四颗/status.txt",

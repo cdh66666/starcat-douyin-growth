@@ -4,7 +4,7 @@ from scipy.signal import butter, sosfilt
 from scipy.io.wavfile import write
 sr=48000
 rng=np.random.default_rng(480)
-out=np.zeros((19*sr,2))
+out=np.zeros((17*sr,2))
 def times(n):
     return np.arange(round(n*sr))/sr
 def add(start,y,amp,pan=0):
@@ -43,40 +43,54 @@ def buzz(a):
 def pop(a,rev=False):
     t=times(.09)
     add(a,np.sin(t*2*np.pi*(590+t*(4300 if not rev else -2900)))*np.sin(t/.09*np.pi)**2,.126)
-t=times(19)
+t=times(17)
 for p in [-.8,.8]:
     add(0,noise(t,55,279)+noise(t,600,4000)*.3,.008,p)
-knock(0,.67,.75)
-travel(.34,1.08,.59)
-knock(.96,.33,1.9);pop(.96);swish(.7,.53,.24)
-knock(1.42,.56,1.12);pop(1.56)
-swish(2.03,.42,.39);thunk(2.25,.45)
+# The three green marks and the first failed engagement
 for i in range(3):
-    a=3.125+2*i
-    pan=-.22+i*.16
-    travel(a-.02,.45,.42,0,pan)
-    knock(a+.425,.57,1.32,pan)
-    travel(a+.44,.936,.61,1,pan)
-    knock(a+1.364,.85,.92+.08*i,pan)
-    knock(a+1.411,.44,1.84,pan)
-    travel(a+1.4,.29,.38,0,pan)
-    travel(a+1.65,.345,.54,3,pan)
-    swish(a+1.633,.35,.22)
-travel(9.125,.43,.55)
-knock(9.55,.9,.64)
-for a in [9.56,10.31]:
-    travel(a,.235,.84,2)
-    knock(a+.15,.54,1.4)
-buzz(9.95);buzz(10.18)
-swish(10.51,.48,.47);thunk(10.75,.56)
-travel(10.95,.81,.27,3)
-knock(11.76,.73,.7);thunk(11.77,.36)
-knock(12.37,.23,2.1,-.32);knock(12.68,.23,2.2,.32)
-swish(14.26,.51,.43)
-travel(14.55,1.08,.54)
-knock(15.17,.33,1.9);pop(15.17);knock(15.63,.54,1.12);pop(15.77)
-swish(16.06,.39,.28);thunk(16.25,.38)
-pop(17.72,True);knock(17.78,.33,1.69);pop(17.94)
+    knock(.045+.17*i,.39,1.36+.08*i,-.32+.19*i)
+travel(.23,.99,.43,3)
+swish(.84,.53,.22)
+knock(1.22,.49,.8)
+travel(1.33,.57,.56)
+knock(1.90,.85,.9)
+travel(1.91,.28,.82,2)
+knock(2.19,.76,.61)
+travel(2.30,.29,.49,2)
+swish(2.57,.35,.26)
+buzz(2.77);buzz(3.025)
+swish(3.25,.5,.42)
+thunk(3.50,.46)
+# Cutaway replay as tip hits the shoulder
+travel(3.51,.44,.29)
+travel(4.03,.66,.31,3)
+knock(4.69,.92,.67)
+thunk(4.70,.44)
+knock(5.32,.26,1.84,-.24)
+knock(5.67,.31,1.87,.31)
+travel(6.63,.78,.54)
+knock(7.41,.43,1.16)
+swish(7.32,.38,.31)
+# Plunger sliding along the rail and seating
+knock(8.52,.47,1.4,.32)
+travel(8.55,1.29,.43,3,.22)
+u=times(1.29)
+add(8.55,noise(u,1280,3650)*np.sin(np.pi*u/1.29)**.6,.026,.25)
+knock(9.84,.88,.84);knock(9.9,.37,1.67)
+pop(9.96)
+swish(10.31,.4,.23)
+travel(10.75,.74,.43)
+knock(11.49,.53,1.34)
+travel(11.50,2.24,.64,1)
+swish(12.6,.28,.17)
+knock(13.74,.85,.72);knock(13.8,.46,1.37)
+travel(13.88,.67,.49)
+knock(14.55,.47,1.16)
+pop(14.99,True); pop(15.22)
+swish(15.30,.38,.28)
+for i in range(4):
+    knock(15.53+i*.156,.31 if i<3 else .58,1.6 if i<3 else .97,-.27+i*.18)
+thunk(16.0,.32)
 for delay,volume in [(680,.122),(1730,.078),(2610,.033)]:
     out[delay:]+=out[:-delay,::-1]*volume
 out[-3600:]*=np.linspace(1,0,3600)[:,None]

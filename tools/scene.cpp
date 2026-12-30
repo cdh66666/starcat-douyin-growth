@@ -150,6 +150,7 @@ void screw(V o, float ang) {
   band(o, .441, 0, .495, .054, chrome);
   band(o, .495, .054, .495, .344, steel);
   band(o, .495, .344, .45, .392, chrome);
+  band(o, .499, .064, .499, .338, amber, 6, ang - 1.03, Z, .41);
   band(o, .45, .392, .195, .392, steel);
   band(o, .237, .394, .20, .363, chrome, 6, ang);
   band(o, .20, .363, .20, .26, ink, 6, ang);
@@ -302,45 +303,82 @@ struct Camera {
   float azimuth, elevation, width, blur;
 };
 float slot(int i) { return 3.6f * (i - 1.5f); }
+
+// Only the last corner has a slotted captive nut. A side plunger seats it
+// against a fixed shoulder. The rest of the enclosure never translates.
+float side(float t) { return .58f * (1 - ease(t, 8.55, 9.84)); }
+float lift(float t) {
+  return .76f * ease(t, 6.63, 7.41) * (1 - ease(t, 10.75, 11.49));
+}
+float turn(float t) { return ease(t, 11.50, 13.74); }
+float crown(float t) {
+  return 1.55f * (1 - turn(t)) + lift(t) +
+         .52f * ease(t, 3.49, 3.95) * (1 - ease(t, 4.03, 4.69));
+}
+void slider(float x, float displacement, bool cut) {
+  const float delta = displacement;
+  V base{x, 0, -2.29f};
+  box(base + V{-1.18f, cut ? .585f : 0, -.07f},
+      {1.24f, cut ? 1.17f : 2.34f, 2.12}, teal, .034);
+  box(base + Y * .905f + X * .62f, {2.36, .53, 2.12}, teal, .025);
+  if (!cut)
+    box(base - Y * .91f + X * .62f, {2.36, .52, 2.12}, teal, .04);
+  box(base + V{.62f, cut ? .32f : 0, -1.063f},
+      {2.36f, cut ? .64f : 1.3f, .114f}, dark, .02);
+  // Gold rectangular nut with guide faces. Half-section exposes the bore.
+  insert(x + delta, cut);
+  for (int sign : {-1, 1}) {
+    box(base + X * (delta + sign * .414f) + Y * (cut ? .31f : 0),
+        {.266f, cut ? .62f : 1.24f, 1.97f}, brass, .027);
+    if (cut) {
+      for (int i = 0; i < 15; i++) {
+        float z = -1.3f - .132f * i;
+        V a{x + delta + sign * .216f, -.003f, z};
+        V b{x + delta + sign * .319f, -.003f, z};
+        quad(a, b, b - Z * .132, a - Z * .132, brass);
+        quad(a - Z * .04, b - Z * .089, b - Z * .113, a - Z * .089, dark);
+      }
+    }
+  }
+  // Fixed guide plus moving shaft and push pad. The push pad remains outside
+  // the enclosure and presses the sliding carriage from the right.
+  for (float s : {-1.f, 1.f}) {
+    box(base + V{1.53f, cut ? .31f : 0, s * .709f},
+        {.54f, cut ? .62f : 1.24f, .582f}, teal, .046);
+    box(base + V{1.59f, cut ? .31f : 0, s * .405f},
+        {.49f, cut ? .62f : 1.24f, .14f}, steel, .02);
+  }
+  cyl(base + X * (1.27f + delta), .27, 1.45, chrome, .027, 40, 0, X);
+  cyl(base + X * (.623f + delta), .385, .15, dark, .025, 40, 0, X);
+  cyl(base + X * (1.927f + delta), .37, .14, dark, .02, 40, 0, X);
+  cyl(base + X * (2.08f + delta), .638, .23, amber, .055, 48, 0, X);
+  cyl(base + X * (2.209f + delta), .493, .07, ink, .019, 48, 0, X);
+  cyl(base + X * (2.26f + delta), .361, .08, delta < .008 ? mint : red, .015,
+      48, 0, X);
+}
 Camera stage(float time) {
   p.clear();
   n.clear();
   faces.clear();
   m.clear();
-  bool cut = time >= 10.75 && time < 14.5;
-  float t = time < 2.25 ? 14.21f + time : time;
-  float fail = slot(3), x = slot(0);
-  float pickup = ease(t, 14.55, 15.63), z = 3.54f, phi = 0;
+  bool cover = time >= 17;
+  float t = cover ? 2.45f : time;
+  bool cut = t >= 3.5 && t < 12.75;
+  float fail = slot(3), x = slot(2) + 3.6f * ease(t, .23, 1.22);
+  float z = crown(t) + .26f + 1.92f * (1 - ease(t, 1.33, 1.9)) +
+            2.65f * ease(t, 13.88, 14.55);
+  float phi = -tau * (1.55f / .132f) * turn(t) -
+              1.16f * ease(t, 1.91, 2.19) * (1 - ease(t, 2.3, 2.59));
   for (int i = 0; i < 4; i++) {
-    float a = slot(i), delay = t - 3.125 - 2 * i;
-    float top = 1.55;
-    if (i < 3) {
-      float turn = ease(delay, .43, 1.38);
-      top -= 1.55 * turn;
-      z -= 1.73 * ease(delay, -.02, .43) + 1.55 * turn -
-           3.28 * ease(delay, 1.4, 1.69);
-      x += 3.6 * ease(delay, 1.65, 1.995);
-      if (delay > 0 && delay < 1.63)
-        phi = -tau * (1.55 / .132) * turn;
-      screw({a, 0, top}, -tau * (1.55 / .132) * turn);
-    } else {
-      float poke = ease(t, 9.56, 9.79) * (1 - ease(t, 10.02, 10.29)) +
-                   ease(t, 10.31, 10.5) * (1 - ease(t, 10.53, 10.72));
-      phi = -.66 * poke;
-      z -= 1.73 * ease(delay, 0, .43);
-      z += 3.58 * pickup;
-      top += 3.58 * pickup;
-      if (cut) { // replay contact in section
-        float gap = .55f * (1 - ease(t, 10.95, 11.76));
-        z += gap;
-        top += gap;
-      }
-      screw({a, 0, top}, phi);
-    }
-    float off = i == 3 ? .49 : 0;
+    float a = slot(i);
+    screw({a, 0, i == 3 ? crown(t) : 0.f}, i == 3 ? phi : i * 1.22f);
     plate(a, 0, 0, -1.245, .31, amber, cut);
-    plate(a, off, -1.30, -3.42, .54, teal, cut);
-    insert(a + off, cut);
+    if (i == 3)
+      slider(a, side(t), cut);
+    else {
+      plate(a, 0, -1.30, -3.42, .54, teal, cut);
+      insert(a, cut);
+    }
     if (!cut)
       for (float s : {-1.f, 1.f})
         box({a + s * .92f, -1.18f, -2.35f}, {.086, .076, 1.36}, dark, .028);
@@ -355,9 +393,9 @@ Camera stage(float time) {
   box({0, 2.32, -3.82}, {16.7, 8.66, .8}, dark, .19);
   box({0, 2.32, -4.39}, {17.86, 9.56, .4}, ink, .14);
   for (int s : {-1, 1}) {
-    box({s * 7.76f, 1.84, -2.93}, {.98, 6.83, 1.17}, steel, .14);
+    box({s * 7.76f, 3.84, -2.93}, {.98, 6.83, 1.17}, steel, .14);
     for (int j = 0; j < 3; j++)
-      cyl({s * 7.76f, j * 2.73f - .88f, -2.31}, .344, .32, ink, .046, 6);
+      cyl({s * 7.76f, j * 2.32f + 1.08f, -2.31}, .344, .32, ink, .046, 6);
   }
   box({0, 0, -5.1}, {90, 90, 1}, mat);
   for (int j = -18; j <= 18; j++) {
@@ -385,66 +423,64 @@ Camera stage(float time) {
     }
   }
   for (int i : {-1, 1}) {
-    box({i * 18.f, 2, 4}, {.5, 60, 35}, ink);
+    box({i * 43.f, 2, 4}, {.5, 60, 35}, ink);
     for (int j = -6; j <= 6; j++)
-      box({i * 17.57f, 3.74f * j, 6}, {.38, .25, 23}, j % 3 ? steel : mint);
+      box({i * 42.57f, 3.74f * j, 6}, {.38, .25, 23}, j % 3 ? steel : mint);
   }
-  bool alarm = (t >= 9.61 && t < 15.77) || time >= 19;
-  unit({x, 0, z}, phi, t, alarm);
-  if(time>=19) return {{fail-.83f,-.74f,6.95f},-.43f,.17f,8.71f,8};
-  if (time < 2.25)
-    return {{fail, 0, 2.23f + 2.52f * pickup},
-            -.42f + time * .29f,
-            .19f - time * .11f,
-            3.83f + time * 1.61f,
-            11};
-  if (t < 4.75)
-    return {{x + .84f, 0, 2.04},
-            .85f - t * .075f,
-            .445,
-            11.95f - 1.05f * (t - 2.25f),
-            13};
-  if (t < 6.75)
-    return {{slot(1), 0, 1.08f},
-            -.55f + (t - 4.75f) * .24f,
-            .242,
-            4.47f - .55f * (t - 4.75f),
-            11};
-  if (t < 8.75)
-    return {{slot(2), 0, 1.14},
-            .87f - (t - 6.75f) * .36f,
-            .785,
-            7.52f - (t - 6.75f),
-            10};
-  if (t >= 9.9583 && t < 10.75)
-    return {{fail, -1.3f, 6.40f},
-            .03,
-            .042,
-            4.16f - .65f * ease(t, 9.958, 10.75),
+
+  bool alarm = t >= 2.1 && t < 9.84;
+  unit({x, 0, z}, phi, t + 2.7, alarm);
+  if (cover)
+    return {{fail - .58f, -.44f, 3.24f}, -.38f, .145f, 7.4f, 6};
+  if (t < 1.375f)
+    return {{.77f, 0, 1.17f}, .87f + .10f * t, .51f, 12.83f - 1.35f * t, 4};
+  if (t < 2.75f)
+    return {{fail, 0, 1.17f},
+            .45f - .25f * (t - 1.375f),
+            .164f,
+            4.63f - 1.4f * ease(t, 1.82, 2.46),
             8};
-  if (t < 10.75)
-    return {{fail, 0, 1.59},
-            -.38f + (t - 8.75f) * .15f,
-            .23,
-            5.6f - 1.98f * ease(t, 9.57, 9.94),
-            12};
-  if (cut)
-    return {{fail + .19f, 0, -1.23},
-            -.235f + .292f * ease(t, 10.75, 12.75),
-            .16f - .153f * ease(t, 10.75, 12.75),
-            4.41f - 1.96f * ease(t, 10.82, 12.52) + .32f * ease(t, 13.45, 14.5),
+  if (t < 3.5f)
+    return {{fail, -1.32f, 6.39f},
+            -.24f + .19f * ease(t, 2.75, 3.5),
+            .014f,
+            4.62f - .89f * ease(t, 2.75, 3.5),
+            7};
+  if (t < 7.5f)
+    return {{fail + .26f, 0, -1.32f},
+            -.22f + .225f * ease(t, 3.5, 4.97),
+            .075f * (1 - ease(t, 3.5, 4.88)),
+            4.59f - 2.08f * ease(t, 3.5, 4.84) + .40f * ease(t, 6.35, 7.5),
+            6};
+  if (t < 10.5f)
+    return {{fail + .705f, 0, -1.78f},
+            .37f - .366f * ease(t, 7.5, 9.2),
+            .093f - .09f * ease(t, 7.5, 9.2),
+            5.73f - 1.13f * ease(t, 8.87, 10.5),
+            5};
+  if (t < 12.75f)
+    return {{fail, 0, -1.44f},
+            .08f - .145f * ease(t, 10.5, 12.75),
+            .032f,
+            2.89f + .38f * ease(t, 11.5, 12.75),
+            6};
+  if (t < 14.625f)
+    return {{fail, 0, .82f},
+            -.33f + .58f * ease(t, 12.75, 14.625),
+            .34f,
+            4.61f + 1.89f * ease(t, 13.67, 14.625),
             9};
-  if (t < 16.25)
-    return {{fail, 0, 1.67f + 2.32f * pickup},
-            .53f - .42f * pickup,
-            .09,
-            4.59f + 1.36f * pickup,
-            13};
-  return {{fail - .36f, -.65f, 6.18f},
-          -.47f + .33f * ease(t, 16.25, 19),
-          .09f,
-          9.36f - 1.38f * ease(t, 16.25, 19),
-          13};
+  if (t < 15.5f)
+    return {{fail, -1.29f, 7.55f},
+            .12f - .22f * ease(t, 14.625, 15.5),
+            .038f,
+            5.42f + .87f * ease(t, 14.625, 15.5),
+            7};
+  return {{.82f, 0, 1.01f},
+          .94f - .11f * ease(t, 15.5, 17),
+          .51f,
+          11.76f + 1.01f * ease(t, 15.5, 17),
+          4};
 }
 RTCDevice device;
 RTCScene scene;
