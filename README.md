@@ -1,14 +1,24 @@
-# 星猫的工位发明｜短片工程
+# 星猫造物局｜三维工程实验
 
-## 星猫造物局 01 · 最后一颗鱼丸
+## EXP. 01 · 如果机械臂能伸到 100 米外，还要轮子吗？
+
+一只 1 kg 的箱子，三档距离。先看车尾，再看百米处的夹爪。最后一轮允许车辆走桥面。
+
+[观看或下载 54 秒普通话 MP4](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/EXP01_%E7%99%BE%E7%B1%B3%E6%9C%BA%E6%A2%B0%E8%87%82/final.mp4) · [封面](review/EXP01_百米机械臂/cover.jpg) · [故事板](review/EXP01_百米机械臂/storyboard.jpg) · [文案](review/EXP01_百米机械臂/caption.md) · [原理与来源](review/EXP01_百米机械臂/provenance.md) · [验收](review/EXP01_百米机械臂/qa.md)
+
+<img src="review/EXP01_百米机械臂/cover.jpg" width="280" alt="跨河试验场上方的橙色机械长臂">
+
+本片是 AI 生成的虚构三维工程实验，未实测。首个实验版本待审。当前创作方向见 [三维实验指南](STYLE.md)。
+
+## 归档试片 · 最后一颗鱼丸
 
 加班到半夜，工程猫阿铆想用风扇吹凉最后一颗鱼丸。隔壁小鸭觉得，这家外卖送得可真快。
 
-[观看或下载 29 秒 MP4](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/S01E01_%E6%9C%80%E5%90%8E%E4%B8%80%E9%A2%97%E9%B1%BC%E4%B8%B8/final.mp4) · [封面](review/S01E01_最后一颗鱼丸/cover.jpg) · [文案](review/S01E01_最后一颗鱼丸/caption.md) · [逐镜来源](review/S01E01_最后一颗鱼丸/provenance.md) · [验收记录](review/S01E01_最后一颗鱼丸/qa.md) · [角色与分镜手册](STYLE.md)
+[观看或下载 29 秒 MP4](https://github.com/cdh66666/starcat-douyin-growth/raw/refs/heads/main/review/S01E01_%E6%9C%80%E5%90%8E%E4%B8%80%E9%A2%97%E9%B1%BC%E4%B8%B8/final.mp4) · [封面](review/S01E01_最后一颗鱼丸/cover.jpg) · [文案](review/S01E01_最后一颗鱼丸/caption.md) · [逐镜来源](review/S01E01_最后一颗鱼丸/provenance.md) · [验收记录](review/S01E01_最后一颗鱼丸/qa.md) · [旧版造型资料](STYLE-archive.md)
 
 <img src="review/S01E01_最后一颗鱼丸/cover.jpg" width="270" alt="阿铆、吹飞的鱼丸和张嘴的小鸭">
 
-本集为 AI 制作的原创动态漫画，单集待审。角色、布景、声音都由代码生成。没有真实用户图像、真人录音和平台发布功能。
+此版仅归档，不再沿用其视觉方向。角色、布景、声音都由代码生成。没有真实用户图像、真人录音和平台发布功能。
 
 ## 三条三维技术参考 v2 · 待审
 
@@ -38,7 +48,17 @@
 ```sh
 python3 -m pip install -r requirements.txt
 
-# 漫画第一集。无需 C++ 和 Embree
+# 工程实验 01。初始化仅安装离线语音依赖与核验模型，建议先建立虚拟环境
+bash tools/reach/bootstrap.sh
+python3 tools/reach/voice.py
+python3 tools/reach/mix.py
+bash tools/reach/render.sh
+python3 tools/reach/encode.py
+python3 tools/check.py reach
+python3 tools/play.py review/EXP01_百米机械臂/final.mp4 54
+python3 tools/reach/preview.py
+
+# 归档漫画。无需 C++ 和 Embree
 mkdir -p build/comic
 python3 tools/comic/episode.py proof
 bash tools/comic/export.sh
@@ -58,6 +78,7 @@ python3 tools/check.py
 python3 tools/play.py
 ```
 
+- 百米实验用米制几何和虚拟相机在 1080×1920 下逐帧渲染。预留 4 GB 工作空间。标注坐标由三维投影计算。preview.py 导出 4 段无声 GIF 和 12 镜头故事板。中间文件与第三方语音模型保留在 build/。CPU、编码器与依赖版本会影响耗时及输出哈希。
 - 漫画的角色、场景、时间线、封面在 tools/comic/episode.py，拟音在 sound.py。使用 Skia 与 Noto Sans CJK SC Bold 字体集合。proof 生成镜头抽样图，export.sh 输出 696 帧和独立封面。
 - 三维参考短片每条 384 帧，使用独立模型、动作及机位。仅检查已下载的成片可直接运行 verify.sh。所有命令从项目根目录执行。
 - 上一条的 render.sh 编译 scene.cpp，生成 408 帧 1080×1920 RGB 中间视频。预留约 1 GB 临时空间。

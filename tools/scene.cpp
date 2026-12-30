@@ -523,13 +523,23 @@ struct Sample {
   V key;
   float vis;
 };
+#ifdef RIVER
+#include "reach/lens.h"
+#endif
 Sample trace(V eye, V d, unsigned &seed) {
   RTCRayHit q{};
   q.ray = {eye.x, eye.y, eye.z, .001f, d.x, d.y, d.z, 0, 160, ~0u, 0, 0};
   q.hit.geomID = RTC_INVALID_GEOMETRY_ID;
+#ifdef RIVER
+  q.ray.tfar=680;
+#endif
   rtcIntersect1(scene, &q);
   if (q.hit.geomID == RTC_INVALID_GEOMETRY_ID)
+#ifdef RIVER
+    return coast(d,eye);
+#else
     return {{.008, .018, .026}, 95, 1};
+#endif
   float dep = q.ray.tfar;
   int id = q.hit.primID;
   auto f = faces[id];
@@ -539,7 +549,21 @@ Sample trace(V eye, V d, unsigned &seed) {
   V N = (n[f.i] * (1 - u - v) + n[f.j] * u + n[f.k] * v).norm();
   if (N.dot(d) > 0)
     N = N * (-1);
+#ifdef RIVER
+  if(M.emit<0) {
+    float row=a.z*.322f,col=a.x*.33f+a.y*.33f;
+    bool window=row-floorf(row)>.32f && col-floorf(col)>.23f;
+    if(window){
+      M.c=V{.055,.106,.174};
+      M.metal=.57f;
+      if(hash32(int(floorf(row)*337+floorf(col)))%11==0) { M.c={1,.61,.28}; M.emit=1.48f; }
+    }
+    M.emit=max(0.f,M.emit);
+  }
+  V O = a + N * .00067f;
+#else
   V O = a + N * .002;
+#endif
   auto occ = [&](V w, float far) {
     RTCRay r{O.x, O.y, O.z, .0006f, w.x, w.y, w.z, 0, far, ~0u, 0, 0};
     rtcOccluded1(scene, &r);
@@ -549,7 +573,11 @@ Sample trace(V eye, V d, unsigned &seed) {
   V R = polar(phi) * sqrtf(1 - co * co) + Z * co;
   float ao = occ((N + R).norm(), .19f + sq(rnd(seed)) * 2.45f) ? .16f : 1.f;
   float key = sat(N.dot(sun));
+#ifdef RIVER
+  float vis=key>.001 && occ(sun+R*.028,120)?.056f:1.f;
+#else
   float vis = key > .001 && occ(sun + R * .145, 16) ? .14f : 1.f;
+#endif
   V ref = d - N * (2 * d.dot(N));
   float fr = pw(1 + N.dot(d), 2);
   // Reflections from the studio softboxes and the cutting mat.
@@ -579,6 +607,11 @@ Sample trace(V eye, V d, unsigned &seed) {
         color * (1 - .076 * powf(.5 + .5 * cosf(a.z * 134), 4) * sat(1 - N.z));
   if (M.emit)
     ao = 1;
+#ifdef RIVER
+  float fog=1-1/(1+dep*.0028f);
+  V sunlit=M.c*V{1.72,1.14,.65}*(key*(1-.83*M.metal));
+  return {color*(1-fog)+hazeColor*fog,dep,ao*(1-fog)+fog,sunlit*(1-fog),vis};
+#endif
   return {color, dep, ao, M.c * V{1.06, .99, .92} * (key * (1 - .86 * M.metal)),
           vis};
 }
@@ -601,13 +634,25 @@ void render(float t, int w, int samples) {
 #else
   auto cam = stage(t);
 #endif
+#ifdef RIVER
+  if(!coordsOnly)build();
+#else
   build();
+#endif
   int h = w * 16 / 9;
+#ifdef RIVER
+  float dist=cam.width*focal;
+#else
   float dist = cam.width * 2.68;
+#endif
   V right = polar(cam.azimuth),
     dir = Z.cross(right) * cosf(cam.elevation) - Z * sinf(cam.elevation),
     up = right.cross(dir);
   V eye = cam.focus - dir * dist;
+#ifdef RIVER
+  survey(cam,eye,right,up,dir,dist,t);
+  if(coordsOnly)return;
+#endif
   vector<Sample> buf(w * h);
   vector<V> shade(w * h), linear(w * h);
   vector<unsigned char> bytes(w * h * 3);
@@ -640,8 +685,13 @@ void render(float t, int w, int samples) {
       int j = x + y * w;
       Sample b = buf[j];
       float accum = 0, ws = 0, light = 0;
-      for (int dy = -3; dy <= 3; dy++)
-        for (int dx = -3; dx <= 3; dx++) {
+#ifdef RIVER
+      constexpr int radius=2;
+#else
+      constexpr int radius=3;
+#endif
+      for (int dy = -radius; dy <= radius; dy++)
+        for (int dx = -radius; dx <= radius; dx++) {
           auto &a = buf[clamp(y + dy, 0, h - 1) * w + clamp(x + dx, 0, w - 1)];
           float k = 1 / (1 + sq((a.z - b.z) * 19) + .18f * (dx * dx + dy * dy));
           accum += a.ao * k;

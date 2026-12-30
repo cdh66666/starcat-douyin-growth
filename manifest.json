@@ -2,6 +2,50 @@
   "episodes": [
     {
       "version": "v1",
+      "id": "EXP01_百米机械臂",
+      "state": "待审核",
+      "published": false,
+      "type": "AI 生成三维虚构工程实验",
+      "artifacts": [
+        {
+          "path": "review/EXP01_百米机械臂/final.mp4",
+          "bytes": 52145228,
+          "sha256": "371f7fa4cb0211841c28e5d1206303b1787995f188905a88674b0b101060c42b"
+        },
+        {
+          "path": "review/EXP01_百米机械臂/cover.jpg",
+          "bytes": 616139,
+          "sha256": "5f4080d0f821431ff522f52f6460216d6d670ab34b69f1195407551d8d6df8df"
+        },
+        {
+          "path": "review/EXP01_百米机械臂/caption.md",
+          "bytes": 678,
+          "sha256": "94af790b9722ed58604242fb367a3bca4203ab8aa7b1e7cd1fbb778c1ff51633"
+        },
+        {
+          "path": "review/EXP01_百米机械臂/provenance.md",
+          "bytes": 3863,
+          "sha256": "7cb4e3d89fc2faf0c53a14d7a6534c2e79097008aeeb3ca80b1d51b421110baf"
+        },
+        {
+          "path": "review/EXP01_百米机械臂/qa.md",
+          "bytes": 2682,
+          "sha256": "39e07a485c420ab63c4a2138f2f28f742e4a1671b98074f2a369b2ff292bb983"
+        },
+        {
+          "path": "review/EXP01_百米机械臂/status.txt",
+          "bytes": 10,
+          "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+        },
+        {
+          "path": "review/EXP01_百米机械臂/storyboard.jpg",
+          "bytes": 1623513,
+          "sha256": "478803cb85352fce15867da2ce28149368fdafc6f638e4edd24444e0021c7ea0"
+        }
+      ]
+    },
+    {
+      "version": "v1",
       "id": "S01E01_最后一颗鱼丸",
       "state": "待审核",
       "published": false,

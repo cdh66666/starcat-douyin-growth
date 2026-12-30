@@ -34,7 +34,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,sync_playwright() as
       return new Promise((resolve,reject)=>{
         v.onended=()=>resolve([v.currentTime,v.videoWidth,v.videoHeight,v.webkitAudioDecodedByteCount,v.getVideoPlaybackQuality().totalVideoFrames,v.getVideoPlaybackQuality().droppedVideoFrames]);
         v.onerror=()=>reject(v.error.message);
-        setTimeout(()=>reject('timeout'),35000);
+        setTimeout(()=>reject('timeout'),Math.max(35000,(v.duration+20)*1000));
       });
     }''')
     print(result)
