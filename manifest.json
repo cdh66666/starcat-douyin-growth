@@ -2,6 +2,67 @@
   "episodes": [
     {
       "version": "v1",
+      "id": "EXP03_下楼发电",
+      "state": "待审核",
+      "published": false,
+      "approved": false,
+      "submitted": false,
+      "type": "AI 生成三维虚构工程实验",
+      "artifacts": [
+        {
+          "path": "review/EXP03_下楼发电/final.mp4",
+          "bytes": 54503474,
+          "sha256": "53c1bbbf1f8959a6db7bf08d850272033813aec31a9ad8160ae9116038c43de1"
+        },
+        {
+          "path": "review/EXP03_下楼发电/cover.jpg",
+          "bytes": 1137899,
+          "sha256": "fb4396a1d4a2bb26a928fcfef972e318d692cfb7f7fa7cf995009cf4bb284c2d"
+        },
+        {
+          "path": "review/EXP03_下楼发电/caption.md",
+          "bytes": 674,
+          "sha256": "7c0bb8cdac7c34bd142f1cd8782447389a01f4915e1f55da8bc5083e2cafb856"
+        },
+        {
+          "path": "review/EXP03_下楼发电/provenance.md",
+          "bytes": 2212,
+          "sha256": "3bf7fecb86c3dcc35f9e91251bbdf0793624cc48fef407dc4fa8174048d9fca5"
+        },
+        {
+          "path": "review/EXP03_下楼发电/qa.md",
+          "bytes": 1160,
+          "sha256": "437a8789178c2c30179ac2c9568c3690c71423d180cdeeac7970a540786e916a"
+        },
+        {
+          "path": "review/EXP03_下楼发电/status.txt",
+          "bytes": 10,
+          "sha256": "310a75122d40928526e954b963f80d85e738d564020b0dc7f19945816651435e"
+        },
+        {
+          "path": "review/EXP03_下楼发电/storyboard.jpg",
+          "bytes": 924214,
+          "sha256": "f4288e8d3a17b09d78f6ffd18a27fe01d0cf4ff7fd1d75bf0b79f47d092a04af"
+        },
+        {
+          "path": "review/EXP03_下楼发电/light.mp4",
+          "bytes": 14469080,
+          "sha256": "86269e8eefad012ca259eaa9229797e6c4b81677d331168f882617362eb52ee0"
+        },
+        {
+          "path": "review/EXP03_下楼发电/cover-3x4.jpg",
+          "bytes": 1001072,
+          "sha256": "c1d86b5a66b8046915d949636050ed80fe4cec1879e1321eb63a50ef6785edda"
+        },
+        {
+          "path": "review/EXP03_下楼发电/cover-4x3.jpg",
+          "bytes": 614680,
+          "sha256": "80a161d68a68cb4372380862962c015db351e3aeef71c47c38c8fb37dc03a26f"
+        }
+      ]
+    },
+    {
+      "version": "v1",
       "id": "EXP02_四吸盘送餐车",
       "state": "待审核",
       "published": false,

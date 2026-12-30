@@ -526,6 +526,9 @@ struct Sample {
 #ifdef RIVER
 #include "reach/lens.h"
 #endif
+#ifdef FOUNDRY
+#include "city/finish.h"
+#endif
 Sample trace(V eye, V d, unsigned &seed) {
   RTCRayHit q{};
   q.ray = {eye.x, eye.y, eye.z, .001f, d.x, d.y, d.z, 0, 160, ~0u, 0, 0};
@@ -605,11 +608,22 @@ Sample trace(V eye, V d, unsigned &seed) {
   if (M.c.x == amber.c.x || M.c.y == teal.c.y)
     color =
         color * (1 - .076 * powf(.5 + .5 * cosf(a.z * 134), 4) * sat(1 - N.z));
+#ifdef FOUNDRY
+  color=surface(a,N,d,ref,O,dep,M,color);
+  if (!M.emit && (M.metal>.3f||N.z>.65f)) {
+    // Short contact occlusion complements the long-range ambient term.
+    ao*=occ((N+R.cross(N)*.95f).norm(),.088f)?.52f:1.f;
+  }
+#endif
   if (M.emit)
     ao = 1;
 #ifdef RIVER
   float fog=1-1/(1+dep*.0028f);
   V sunlit=M.c*V{1.72,1.14,.65}*(key*(1-.83*M.metal));
+#ifdef FOUNDRY
+  sunlit=sunlit*(outside?V{1.01,1.02,1.08}:V{1.175,1.14,1.073});
+  if(!outside) fog*=.58f;
+#endif
   return {color*(1-fog)+hazeColor*fog,dep,ao*(1-fog)+fog,sunlit*(1-fog),vis};
 #endif
   return {color, dep, ao, M.c * V{1.06, .99, .92} * (key * (1 - .86 * M.metal)),
@@ -638,6 +652,9 @@ void render(float t, int w, int samples) {
   if(!coordsOnly)build();
 #else
   build();
+#endif
+#ifdef FOUNDRY
+  if(samples==1)samples=2;
 #endif
   int h = w * 16 / 9;
 #ifdef RIVER

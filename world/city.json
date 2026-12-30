@@ -1,20 +1,184 @@
 {
   "name": "星猫机械城",
-  "revision": 2,
+  "revision": 3,
   "units": "m",
   "axes": "+X 西岸到东岸，+Y 指向铁路，+Z 竖直向上。桥面西端为原点",
   "assets": {
-    "BR01": {"name":"百米试验桥","since":1,"xyz":[0,0,0],"end":[100,0,0],"model":"quay::city"},
-    "RR01": {"name":"高架铁路","since":1,"xyz":[50,24,-1],"model":"quay::city"},
-    "R01": {"name":"星猫一号","since":1,"xyz":[99,0,0],"model":"quay::rover + quay::arm"},
-    "C01": {"name":"红色工具箱","since":1,"parent":"R01","xyz":[0.76,0,1.14],"model":"quay::package"},
-    "T01": {"name":"桥头维修楼","since":2,"xyz":[135,2,0],"floors":20,"pitch":3.3,"model":"tower"},
-    "L01": {"name":"停运电梯","since":2,"parent":"T01","xyz":[0,0,0],"model":"lift"},
-    "W20": {"name":"20楼送餐窗","since":2,"parent":"T01","xyz":[-4.3,0,63.81],"model":"tower + climb::facade"},
-    "R02": {"name":"四吸盘送餐车","since":2,"parent":"T01","xyz":[-4.3,0,1.11],"model":"climb::pod + climb::suction + climb::leg"}
+    "BR01": {
+      "name": "百米试验桥",
+      "since": 1,
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "end": [
+        100,
+        0,
+        0
+      ],
+      "model": "quay::city"
+    },
+    "RR01": {
+      "name": "高架铁路",
+      "since": 1,
+      "xyz": [
+        50,
+        24,
+        -1
+      ],
+      "model": "quay::city"
+    },
+    "R01": {
+      "name": "星猫一号",
+      "since": 1,
+      "xyz": [
+        99,
+        0,
+        0
+      ],
+      "model": "quay::rover + quay::arm"
+    },
+    "C01": {
+      "name": "红色工具箱",
+      "since": 1,
+      "parent": "R01",
+      "xyz": [
+        0.76,
+        0,
+        1.14
+      ],
+      "model": "quay::package"
+    },
+    "T01": {
+      "name": "桥头维修楼",
+      "since": 2,
+      "xyz": [
+        135,
+        2,
+        0
+      ],
+      "floors": 20,
+      "pitch": 3.3,
+      "model": "tower"
+    },
+    "L01": {
+      "name": "停运电梯",
+      "since": 2,
+      "parent": "T01",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "model": "lift"
+    },
+    "W20": {
+      "name": "20楼送餐窗",
+      "since": 2,
+      "parent": "T01",
+      "xyz": [
+        -4.3,
+        0,
+        63.81
+      ],
+      "model": "tower + climb::facade"
+    },
+    "R02": {
+      "name": "四吸盘送餐车",
+      "since": 2,
+      "parent": "T01",
+      "xyz": [
+        -4.3,
+        0,
+        1.11
+      ],
+      "model": "climb::pod + climb::suction + climb::leg"
+    },
+    "E01": {
+      "name": "桥头货梯井道",
+      "since": 3,
+      "parent": "T01",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "model": "lift::hall + lift::cage"
+    },
+    "CW01": {
+      "name": "六份配重",
+      "since": 3,
+      "parent": "E01",
+      "xyz": [
+        1.1,
+        0,
+        0
+      ],
+      "model": "lift::blocks"
+    },
+    "S01": {
+      "name": "曳引轮与回收电机",
+      "since": 3,
+      "parent": "E01",
+      "xyz": [
+        0,
+        0,
+        7.512
+      ],
+      "model": "lift::sheave"
+    },
+    "F01": {
+      "name": "维修平台送料滚筒",
+      "since": 3,
+      "parent": "E01",
+      "xyz": [
+        0,
+        -1.7,
+        0
+      ],
+      "model": "lift::feeder"
+    }
   },
   "revisions": [
-    {"id":1,"chapter":"EXP01","R01":[99,0,0],"bridge":"passable","cargo":"C01 已取回，随 R01"},
-    {"id":2,"chapter":"EXP02","R01":[134.5,0,0],"bridge":"passable","cargo":"C01 随车到达 L01 外","R02":"W20","new_ability":"可在本次虚拟条件下跨过单条接缝","window_reached":true,"order_delivered":false,"lift":"out_of_service","open_task":"从 T01 楼下到 20 楼门口，修 L01 还是另建传菜梯？"}
+    {
+      "id": 1,
+      "chapter": "EXP01",
+      "R01": [
+        99,
+        0,
+        0
+      ],
+      "bridge": "passable",
+      "cargo": "C01 已取回，随 R01"
+    },
+    {
+      "id": 2,
+      "chapter": "EXP02",
+      "R01": [
+        134.5,
+        0,
+        0
+      ],
+      "bridge": "passable",
+      "cargo": "C01 随车到达 L01 外",
+      "R02": "W20",
+      "new_ability": "可在本次虚拟条件下跨过单条接缝",
+      "window_reached": true,
+      "order_delivered": false,
+      "lift": "out_of_service",
+      "open_task": "从 T01 楼下到 20 楼门口，修 L01 还是另建传菜梯？"
+    },
+    {
+      "id": 3,
+      "chapter": "EXP03",
+      "E01": "L01 已恢复虚拟运行",
+      "CW01": "空轿厢4份，对重6份",
+      "S01": "货物增至8份时演示反拖回收",
+      "F01": "两箱货进入轿厢",
+      "R02": "W20 外直角处等待下一集",
+      "order_delivered": false,
+      "open_task": "让 R02 翻过窗台，或给 T01 增加室内传菜梯"
+    }
   ]
 }

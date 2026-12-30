@@ -20,7 +20,10 @@ void survey(Camera cam, V eye, V right, V up, V dir, float dist, float time) {
   }
   fprintf(stderr, "\n");
 }
+bool restored=false;
+float reachSill=0;
 void lift(V p0, float t) {
+  Mat lampState=restored ? climb::leaf : red;
   box(p0 + V{0, .02, 1.48}, {4.83, .26, 2.96}, dark, .045);
   for (float sign : {-1.f, 1.f}) {
     V c = p0 + V{sign * .667f, -.165, 1.204};
@@ -30,14 +33,15 @@ void lift(V p0, float t) {
     box(c + X * (sign * .854) - Y * .01, {.092, .072, 2.42}, amber);
     for (int j = -2; j <= 2; j++)
       box(c + X * (sign * .985) + Z * (j * .406) - Y * .072, {.061, .044, .29},
-          red);
+          lampState);
   }
   box(p0 + V{0, -.16, 2.688}, {1.33, .119, .407}, ink, .018);
   for (int i = -3; i <= 3; i++)
-    box(p0 + V{i * .116f, -.231, 2.683}, {.071, .035, .071}, red);
+    box(p0 + V{i * .116f, -.231, 2.683}, {.071, .035, .071}, lampState);
   box(p0 + V{1.81, -.165, 1.253}, {.313, .12, .642}, ink, .021);
   for (int i : {-1, 1})
-    climb::disk(p0 + V{1.81, -.233f, 1.24f + i * .13f}, .073, .012, red);
+    climb::disk(p0 + V{1.81, -.233f, 1.24f + i * .13f}, .073, .012, lampState);
+  if(restored)return;
   for (float k : {-.21f, .21f}) {
     int ix = p.size();
     V c = p0 + V{0, -.281, 1.239};
@@ -128,8 +132,10 @@ void district(float t, int version) {
     for (int k : {-1, 1})
       for (int j : {-1, 1}) {
         V v = location + V{.475f * k, 0, .321f * j};
+        float searching=(k==1 && j==1)?reachSill:0;
+        v=v+V{0,-.154,.14}*searching;
         climb::leg(a + V{.201f * k, .012, .227f * j}, v - Y * .156, k);
-        climb::suction(v, climb::leaf, 0);
+        climb::suction(v, searching>.04 ? sunset : climb::leaf, searching);
       }
   }
   quay::rover(truck, t, 1.62, 0, truck.x, t < 8.19 && version >= 2);
