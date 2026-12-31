@@ -1,0 +1,55 @@
+{
+  "times": {
+    "172": {
+      "embree_seconds": 0.191,
+      "embree_bytes": 693766,
+      "triangles": 14616,
+      "cycles_seconds": 7.024,
+      "cycles_bytes": 1182359
+    },
+    "261": {
+      "embree_seconds": 0.173,
+      "embree_bytes": 670287,
+      "triangles": 48444,
+      "cycles_seconds": 9.293,
+      "cycles_bytes": 1310101
+    }
+  },
+  "files": {
+    "a172.png": {
+      "bytes": 693766,
+      "white_pct": 0.0,
+      "sha256": "fdbee0b6d5d1473ff0aa02354dea6074c4b0d0b17e75c4eeaaab5d0eeb95a821"
+    },
+    "b172.png": {
+      "bytes": 1182359,
+      "white_pct": 0.0,
+      "sha256": "300137300be1de1e97a95ad754689338616b257e0a307e480db34d635af4b70d"
+    },
+    "c172.png": {
+      "bytes": 410608,
+      "white_pct": 0.0,
+      "sha256": "e8ce9cb399d6c41cf4a512434337f2d20536442409e3e4db8c503f1d303a7b13"
+    },
+    "a261.png": {
+      "bytes": 670287,
+      "white_pct": 0.0,
+      "sha256": "7e2afdff1e53c6412cb518b545a87f0a6275662c76e05d543cc07374e40e35c8"
+    },
+    "b261.png": {
+      "bytes": 1310101,
+      "white_pct": 0.0798,
+      "sha256": "1ea9a7672a6c0876eb10ed4ef0504b9c2b8475f36990134b46ad80830b529408"
+    },
+    "c261.png": {
+      "bytes": 570326,
+      "white_pct": 0.051,
+      "sha256": "b58489327073a53d954cc52da121188a7e8bf16e1b4eeb89d3a32b94a8c43508"
+    },
+    "compare.jpg": {
+      "bytes": 496199,
+      "white_pct": 0.0128,
+      "sha256": "be5ac559370205f04c22a33a3b6479b8887b422283ee728e6089a81ac88e48b3"
+    }
+  }
+}
