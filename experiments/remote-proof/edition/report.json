@@ -1,0 +1,154 @@
+{
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 720,
+      "height": 1280,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "20/1",
+      "duration": "60.000000",
+      "nb_frames": "1200"
+    },
+    {
+      "codec_name": "aac",
+      "avg_frame_rate": "0/0",
+      "duration": "60.000000",
+      "nb_frames": "2814"
+    }
+  ],
+  "readback": {
+    "keyframes_zero_based": [
+      11,
+      35,
+      75,
+      119,
+      142,
+      238,
+      286,
+      390,
+      451,
+      485,
+      572,
+      689,
+      719,
+      755,
+      796,
+      879,
+      928,
+      970,
+      1019,
+      1040,
+      1081,
+      1101,
+      1108,
+      1199
+    ],
+    "minimum_frame_std": 41.64,
+    "audio_peak": 0.6221,
+    "car_crop_mean_change_before_after_launch": [
+      0.03,
+      71.77
+    ],
+    "tv_cyan_pixel_counts": [
+      333,
+      674,
+      333
+    ],
+    "phone_flash_delta": 164.44,
+    "battery_removal_delta": 88.63
+  },
+  "wheel_mesh": {
+    "poses": 87,
+    "wheel_vs_fixed_hits": 0,
+    "max_floor_gap_mm": 0.002754,
+    "max_axis_error_mm": 4e-06,
+    "scope": "25 steering poses and 62 driven poses; excludes intended spindle joints. Launch uses motion subset 16:39."
+  },
+  "cost": {
+    "tracked": {
+      "frames": 32,
+      "seconds": 52.158
+    },
+    "new_inserts": {
+      "frames": 40,
+      "seconds": 148.433
+    },
+    "composite_encode_seconds": 79.63,
+    "scope": "Per render timings, cached assets excluded. Processes overlap."
+  },
+  "exposure_and_detail": {
+    "rows": [
+      38,
+      49,
+      61
+    ],
+    "columns": [
+      "original",
+      "tracking",
+      "tracking and spatial denoise"
+    ],
+    "units": "mean gray and road high frequency residual SD (not pure noise)",
+    "observations": [
+      [
+        [
+          77.23,
+          5.853
+        ],
+        [
+          80.84,
+          5.409
+        ],
+        [
+          79.48,
+          2.743
+        ]
+      ],
+      [
+        [
+          70.15,
+          8.726
+        ],
+        [
+          81.18,
+          7.217
+        ],
+        [
+          79.79,
+          4.06
+        ]
+      ],
+      [
+        [
+          57.59,
+          9.877
+        ],
+        [
+          81.64,
+          7.796
+        ],
+        [
+          80.24,
+          4.436
+        ]
+      ]
+    ]
+  },
+  "files": {
+    "signal.mp4": [
+      7508604,
+      "fc07aef9a24c3e4b280faf3fd617fbb3737a7b394019d80214cad5402d7e8966"
+    ],
+    "cover.jpg": [
+      454525,
+      "4f31932ce25f36ea9589af818e577e8225a4b46ede001edcfc904a410d57c9bc"
+    ],
+    "frames.jpg": [
+      786927,
+      "5a6c13708c215c92e81711532c9e18ec6b4d75ea39c2b2e74603e794adf7430d"
+    ],
+    "light.jpg": [
+      720319,
+      "37ab608982f583ab3c5d2d752dd2450340b379d04887dce07f197b6a5d3827b4"
+    ]
+  }
+}
