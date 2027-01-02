@@ -1,0 +1,81 @@
+{
+  "frames": 252,
+  "blender": "4.3.2",
+  "parts": 585,
+  "min_cart_to_leaf_envelope_mm": 21.11998200416565,
+  "min_leaf_to_side_trim_mm": 3.9999987930059433,
+  "max_radius_floor_error_mm": 2.026557921475103e-06,
+  "max_path_rotation_error_mm": 0.00015640258776983273,
+  "samples": {
+    "1": {
+      "gap_mm": 0.0,
+      "bot_y_mm": 1420.0,
+      "presence_led": false,
+      "clearance_mm": 1031.5,
+      "wheel_vertex_clearance_mm": -0.0
+    },
+    "34": {
+      "gap_mm": 1623.49,
+      "bot_y_mm": 1420.0,
+      "presence_led": false,
+      "clearance_mm": 1113.26,
+      "wheel_vertex_clearance_mm": -0.0
+    },
+    "65": {
+      "gap_mm": 880.1,
+      "bot_y_mm": 616.32,
+      "presence_led": true,
+      "clearance_mm": 232.63,
+      "wheel_vertex_clearance_mm": 0.0002
+    },
+    "70": {
+      "gap_mm": 828.24,
+      "bot_y_mm": 459.36,
+      "presence_led": true,
+      "clearance_mm": 66.39,
+      "wheel_vertex_clearance_mm": 0.0047
+    },
+    "88": {
+      "gap_mm": 828.24,
+      "bot_y_mm": 424.0,
+      "presence_led": true,
+      "clearance_mm": 21.12,
+      "wheel_vertex_clearance_mm": 0.0202
+    },
+    "125": {
+      "gap_mm": 828.24,
+      "bot_y_mm": 424.0,
+      "presence_led": true,
+      "clearance_mm": 21.12,
+      "wheel_vertex_clearance_mm": 0.0202
+    },
+    "155": {
+      "gap_mm": 1624.0,
+      "bot_y_mm": 424.0,
+      "presence_led": true,
+      "clearance_mm": 420.5,
+      "wheel_vertex_clearance_mm": 0.0202
+    },
+    "183": {
+      "gap_mm": 1624.0,
+      "bot_y_mm": -557.2,
+      "presence_led": true,
+      "clearance_mm": 444.44,
+      "wheel_vertex_clearance_mm": 0.1036
+    },
+    "208": {
+      "gap_mm": 1624.0,
+      "bot_y_mm": -1795.7,
+      "presence_led": false,
+      "clearance_mm": 1448.62,
+      "wheel_vertex_clearance_mm": 0.0138
+    },
+    "252": {
+      "gap_mm": 0.0,
+      "bot_y_mm": -1856.0,
+      "presence_led": false,
+      "clearance_mm": 1447.0,
+      "wheel_vertex_clearance_mm": 0.0066
+    }
+  }
+}

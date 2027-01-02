@@ -1,0 +1,121 @@
+{
+  "frames": 252,
+  "seconds": 14,
+  "video": "H264 yuv420p 720x1280 18 fps, 432x768 source",
+  "audio": "AAC stereo 48 kHz",
+  "file_bytes": 15323975,
+  "render_seconds": 208.122,
+  "median_render_seconds": 0.755,
+  "mean_RGB_range": [
+    84.64853470413773,
+    105.87843153211806
+  ],
+  "lowest_frame_MAD": 1.4286905924479167,
+  "largest_transitions_after_frame": [
+    108,
+    76,
+    159,
+    208,
+    181,
+    183
+  ],
+  "cue_peaks": {
+    "0.22": 0.48351725935935974,
+    "1.85": 0.7813413143157959,
+    "3.53": 0.5829901695251465,
+    "3.8": 0.7717533707618713,
+    "7.25": 0.46968939900398254,
+    "8.53": 0.7658684253692627,
+    "10.08": 0.42849817872047424,
+    "11.59": 0.3873957097530365,
+    "13.56": 0.627746045589447
+  },
+  "geometry": {
+    "frames": 252,
+    "blender": "4.3.2",
+    "parts": 585,
+    "min_cart_to_leaf_envelope_mm": 21.11998200416565,
+    "min_leaf_to_side_trim_mm": 3.9999987930059433,
+    "max_radius_floor_error_mm": 2.026557921475103e-06,
+    "max_path_rotation_error_mm": 0.00015640258776983273,
+    "samples": {
+      "1": {
+        "gap_mm": 0.0,
+        "bot_y_mm": 1420.0,
+        "presence_led": false,
+        "clearance_mm": 1031.5,
+        "wheel_vertex_clearance_mm": -0.0
+      },
+      "34": {
+        "gap_mm": 1623.49,
+        "bot_y_mm": 1420.0,
+        "presence_led": false,
+        "clearance_mm": 1113.26,
+        "wheel_vertex_clearance_mm": -0.0
+      },
+      "65": {
+        "gap_mm": 880.1,
+        "bot_y_mm": 616.32,
+        "presence_led": true,
+        "clearance_mm": 232.63,
+        "wheel_vertex_clearance_mm": 0.0002
+      },
+      "70": {
+        "gap_mm": 828.24,
+        "bot_y_mm": 459.36,
+        "presence_led": true,
+        "clearance_mm": 66.39,
+        "wheel_vertex_clearance_mm": 0.0047
+      },
+      "88": {
+        "gap_mm": 828.24,
+        "bot_y_mm": 424.0,
+        "presence_led": true,
+        "clearance_mm": 21.12,
+        "wheel_vertex_clearance_mm": 0.0202
+      },
+      "125": {
+        "gap_mm": 828.24,
+        "bot_y_mm": 424.0,
+        "presence_led": true,
+        "clearance_mm": 21.12,
+        "wheel_vertex_clearance_mm": 0.0202
+      },
+      "155": {
+        "gap_mm": 1624.0,
+        "bot_y_mm": 424.0,
+        "presence_led": true,
+        "clearance_mm": 420.5,
+        "wheel_vertex_clearance_mm": 0.0202
+      },
+      "183": {
+        "gap_mm": 1624.0,
+        "bot_y_mm": -557.2,
+        "presence_led": true,
+        "clearance_mm": 444.44,
+        "wheel_vertex_clearance_mm": 0.1036
+      },
+      "208": {
+        "gap_mm": 1624.0,
+        "bot_y_mm": -1795.7,
+        "presence_led": false,
+        "clearance_mm": 1448.62,
+        "wheel_vertex_clearance_mm": 0.0138
+      },
+      "252": {
+        "gap_mm": 0.0,
+        "bot_y_mm": -1856.0,
+        "presence_led": false,
+        "clearance_mm": 1447.0,
+        "wheel_vertex_clearance_mm": 0.0066
+      }
+    }
+  },
+  "sha256": {
+    "Starcat-Entry.mp4": "cd345fe1aea2aa991bc5dc88b08394d10c171ffa00f2e309188e458195f0781d",
+    "Starcat-Door.blend": "954b9eb17395839adc8c2e3d7a51e769d672ed6104d5261af7c71a7302b4168c",
+    "Starcat-Entry-AB.jpg": "408cbc07bacef91c733e617e4718d98e0a465e60519e60e908a8db9161016f88",
+    "Starcat-Entry-QA.jpg": "83c25d4b1f67f1e15dda5d7cc5008c502b9003335099d2ec17613a1f862539d8",
+    "Starcat-Entrance.jpg": "1e946e531f9f53d0e24522d9d3d3c2feee7eddddff0cd03791daddb4dc56b1db"
+  }
+}
