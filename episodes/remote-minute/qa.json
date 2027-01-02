@@ -1,0 +1,72 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "yuv420p",
+      "duration": "60.000000",
+      "nb_frames": "1440"
+    },
+    {
+      "codec_name": "aac",
+      "duration": "60.000000",
+      "nb_frames": "2814"
+    }
+  ],
+  "frames": [
+    23,
+    99,
+    153,
+    206,
+    315,
+    383,
+    454,
+    493,
+    570,
+    655,
+    695,
+    751,
+    851,
+    903,
+    977,
+    1049,
+    1113,
+    1170,
+    1224,
+    1289,
+    1380,
+    1412,
+    1425,
+    1437
+  ],
+  "volume_green_pixels": [
+    202,
+    410,
+    626,
+    410
+  ],
+  "wheel_scene_delta": [
+    1.358,
+    0.765,
+    1.618
+  ],
+  "audio_peak": 0.6245849132537842,
+  "full_seconds": 143.19,
+  "test_seconds": 19.89,
+  "encode_seconds": 23.65,
+  "minute.mp4": [
+    13887211,
+    "0f0ac90595c0a71e0cb11b447d3b0d7f46c67345e01b90b682f7d48d70d2458a"
+  ],
+  "frames.jpg": [
+    590866,
+    "e692ecb59b539fb63967de8b2871d47e49c03bc5832225a721c249cfc441d51b"
+  ],
+  "cover.jpg": [
+    258341,
+    "757b7eae3d1ff4f9bfcb0c0ee72b85ef0fa747bd4a160f38cdf530b2edb9f9d4"
+  ]
+}
