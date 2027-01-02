@@ -1,0 +1,66 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "yuv420p",
+      "duration": "16.000000",
+      "nb_frames": "384"
+    },
+    {
+      "codec_name": "aac",
+      "duration": "16.000000",
+      "nb_frames": "751"
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "max_bright_spike_pp": 0.01,
+      "max_delta_frame": 15,
+      "max_luma_delta": 8.109
+    },
+    {
+      "start": 54,
+      "max_bright_spike_pp": 0.11,
+      "max_delta_frame": 77,
+      "max_luma_delta": 6.156
+    },
+    {
+      "start": 96,
+      "max_bright_spike_pp": 0.019,
+      "max_delta_frame": 143,
+      "max_luma_delta": 10.892
+    },
+    {
+      "start": 216,
+      "max_bright_spike_pp": 0.013,
+      "max_delta_frame": 255,
+      "max_luma_delta": 6.117
+    },
+    {
+      "start": 276,
+      "max_bright_spike_pp": 0.003,
+      "max_delta_frame": 307,
+      "max_luma_delta": 2.353
+    }
+  ],
+  "peak": 0.6692976951599121,
+  "render_seconds": 72.07,
+  "finish_seconds": 7.77,
+  "hex-lock.mp4": [
+    5573317,
+    "1f685843858bef413c8fd2be90f7bd3510141ce17e96e587817b4afa4ec10cef"
+  ],
+  "cover.jpg": [
+    353339,
+    "91547b5c136e4613ebb50c3839c7811fc49e6b7eae969c8e0bef1580ed05cccb"
+  ],
+  "frames.jpg": [
+    222767,
+    "114de066280046cd3cbf688340b7943524786640ebe29de7c6ba274f9c3ccdb4"
+  ]
+}
