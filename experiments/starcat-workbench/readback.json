@@ -1,0 +1,35 @@
+{
+  "key_z_local": [
+    1.094,
+    1.094,
+    1.094,
+    1.094,
+    1.094,
+    1.094,
+    1.094,
+    1.094,
+    1.094,
+    1.094,
+    1.058316,
+    0.961001,
+    0.882754,
+    0.821476,
+    0.775065,
+    0.741434,
+    0.718529,
+    0.704285,
+    0.696644,
+    0.693567,
+    0.693
+  ],
+  "frames_checked": 21,
+  "blender": "4.3.2",
+  "external_images": 0,
+  "sha256": {
+    "Starcat-Workbench.blend": "30350bc352e461283413e38b5093f5c29caef7e8aa5373078b4e1b1b18fd6136",
+    "sc-workshop.jpg": "11426c707f25489d57f3d13092157a4ec995ad3840329ec9f5e0e12f0d4a869b",
+    "sc-portraits.jpg": "28a7369a597b93e19fdf88e87e6b93e668164f97bd2973e67f69c9ef714e6c96",
+    "sc-sequence.jpg": "372354f5a67c9cdbe042a4390180a33628c89dfe53693e84e66eb7258ae608d8",
+    "sc-rig.jpg": "72ad96e3b7559973b0926ea4e6b7ae9532ce1589dd1e305f8b253860bfd9f32f"
+  }
+}

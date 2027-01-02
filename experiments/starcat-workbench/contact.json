@@ -1,0 +1,174 @@
+{
+  "samples": [
+    {
+      "frame": 1,
+      "min_z_gap_mm": 24.155065,
+      "cap_travel_mm": 0.0,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 3.182
+    },
+    {
+      "frame": 2,
+      "min_z_gap_mm": 23.679754,
+      "cap_travel_mm": 0.0,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 3.147
+    },
+    {
+      "frame": 3,
+      "min_z_gap_mm": 22.354051,
+      "cap_travel_mm": 0.0,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 3.046
+    },
+    {
+      "frame": 4,
+      "min_z_gap_mm": 20.328256,
+      "cap_travel_mm": 0.0,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 2.878
+    },
+    {
+      "frame": 5,
+      "min_z_gap_mm": 17.754003,
+      "cap_travel_mm": 0.0,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 2.646
+    },
+    {
+      "frame": 6,
+      "min_z_gap_mm": 14.781925,
+      "cap_travel_mm": 0.0,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 2.349
+    },
+    {
+      "frame": 7,
+      "min_z_gap_mm": 11.563131,
+      "cap_travel_mm": 0.0,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 1.995
+    },
+    {
+      "frame": 8,
+      "min_z_gap_mm": 8.240339,
+      "cap_travel_mm": 0.0,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 2.8
+    },
+    {
+      "frame": 9,
+      "min_z_gap_mm": 4.96504,
+      "cap_travel_mm": 0.0,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 2.359
+    },
+    {
+      "frame": 10,
+      "min_z_gap_mm": 1.892826,
+      "cap_travel_mm": 0.0,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 1.911
+    },
+    {
+      "frame": 11,
+      "min_z_gap_mm": 0.000279,
+      "cap_travel_mm": 0.8279,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 1.484
+    },
+    {
+      "frame": 12,
+      "min_z_gap_mm": 0.000278,
+      "cap_travel_mm": 3.0856,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 1.109
+    },
+    {
+      "frame": 13,
+      "min_z_gap_mm": 0.000279,
+      "cap_travel_mm": 4.9009,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 0.796
+    },
+    {
+      "frame": 14,
+      "min_z_gap_mm": 0.000279,
+      "cap_travel_mm": 6.3225,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 0.544
+    },
+    {
+      "frame": 15,
+      "min_z_gap_mm": 0.000279,
+      "cap_travel_mm": 7.3993,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 0.349
+    },
+    {
+      "frame": 16,
+      "min_z_gap_mm": 0.000278,
+      "cap_travel_mm": 8.1795,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 0.206
+    },
+    {
+      "frame": 17,
+      "min_z_gap_mm": 0.000278,
+      "cap_travel_mm": 8.7109,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 0.108
+    },
+    {
+      "frame": 18,
+      "min_z_gap_mm": 0.000279,
+      "cap_travel_mm": 9.0414,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 0.047
+    },
+    {
+      "frame": 19,
+      "min_z_gap_mm": 0.000278,
+      "cap_travel_mm": 9.2187,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 0.015
+    },
+    {
+      "frame": 20,
+      "min_z_gap_mm": 0.000278,
+      "cap_travel_mm": 9.29,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 0.002
+    },
+    {
+      "frame": 21,
+      "min_z_gap_mm": 0.000222,
+      "cap_travel_mm": 9.3032,
+      "intersections": {},
+      "mesh_targets": 195,
+      "xy_offset_mm": 0.0
+    }
+  ],
+  "wall_s": 21.98,
+  "scope": "Evaluated hand surface in switch volume vs board mesh components (excludes helix curve). Integer poses, no continuous-time guarantee."
+}
