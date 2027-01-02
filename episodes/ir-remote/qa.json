@@ -1,0 +1,43 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "yuv420p",
+      "duration": "18.000000",
+      "nb_frames": "432"
+    },
+    {
+      "codec_name": "aac",
+      "duration": "18.000000",
+      "nb_frames": "845"
+    }
+  ],
+  "green_pixels": [
+    253,
+    252,
+    503,
+    760,
+    511,
+    762
+  ],
+  "audio_peak": 0.6342194080352783,
+  "remote_seconds": 75.58,
+  "preview_seconds": 4.75,
+  "encode_seconds": 5.78,
+  "remote.mp4": [
+    3891305,
+    "00a5262310a98ff8d52c940badad5131637bfc31c3a7f150457425882ef43518"
+  ],
+  "frames.jpg": [
+    257127,
+    "325d10dfa4dd4a46e380b07a4d75107c07ae7f5cdc30cd26ed0e8233a32ec8b0"
+  ],
+  "cover.jpg": [
+    379811,
+    "6433b9b599f48362f7efb78703aec26ca585d10dbfa277cce7e877b03499404a"
+  ]
+}
