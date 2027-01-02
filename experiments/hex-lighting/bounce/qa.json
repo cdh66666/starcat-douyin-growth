@@ -1,0 +1,58 @@
+{
+  "frames": 120,
+  "motion_seconds": 7.8,
+  "light": {
+    "0": [
+      99.4,
+      54.9
+    ],
+    "1": [
+      43.8,
+      88.1
+    ],
+    "AgX + 低光晕": 0.1307,
+    "AgX + 中光晕": 0.1179
+  },
+  "times": {
+    "172": {
+      "embree_seconds": 0.191,
+      "embree_bytes": 693766,
+      "triangles": 14616,
+      "cycles_seconds": 7.55,
+      "cycles_bytes": 1124718,
+      "agx": 0.108,
+      "neutral": 0.291
+    },
+    "261": {
+      "embree_seconds": 0.173,
+      "embree_bytes": 670287,
+      "triangles": 48444,
+      "cycles_seconds": 9.925,
+      "cycles_bytes": 1359037
+    }
+  },
+  "0": [
+    4,
+    0.008
+  ],
+  "29": [
+    43,
+    0.002
+  ],
+  "63": [
+    79,
+    0.002
+  ],
+  "92": [
+    99,
+    0.006
+  ],
+  "lighting.jpg": [
+    410650,
+    "2a71c65cabc08015f25b7431e2c8b02040848b8d7322ce16a967b110594e7f5b"
+  ],
+  "preview.mp4": [
+    535021,
+    "de9ca2660e0a240ebb399b508969a3f827ae4eb465258a866402fa25d27a1ce0"
+  ]
+}
