@@ -1,0 +1,87 @@
+{
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 540,
+      "height": 960,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "20/1",
+      "duration": "5.300000",
+      "nb_frames": "106"
+    },
+    {
+      "codec_name": "aac",
+      "avg_frame_rate": "0/0",
+      "duration": "5.300000",
+      "nb_frames": "250"
+    }
+  ],
+  "frame_numbers": [
+    0,
+    9,
+    16,
+    21,
+    29,
+    33,
+    34,
+    56,
+    61,
+    70,
+    83,
+    105
+  ],
+  "decode_count": 106,
+  "distinct_pose_files": 34,
+  "mean_pixel_delta_face": [
+    0.109,
+    5.458
+  ],
+  "mean_pixel_delta_switch": [
+    0.095,
+    22.846
+  ],
+  "audio_peak": 0.83507,
+  "blink_delta": 21.407,
+  "key_light_red_average_60_61_81_82": [
+    92.57,
+    103.59,
+    125.95,
+    123.07
+  ],
+  "press_minimum_contact_gap": -5.551115123125783e-17,
+  "spring_free_turn_clearance": 0.027999999999999983,
+  "scope": "Analytical axial dimensions, no full mesh collision claim. Neural face at 288x512 active raster, scaled to 540x960. Switch render 432x768. Facial detail and hair can soften.",
+  "timing": {
+    "face": {
+      "n": 34,
+      "total_s": 468.11,
+      "median_s": 13.755
+    },
+    "switch": {
+      "n": 72,
+      "total_s": 342.78,
+      "median_s": 4.562
+    },
+    "denoise": {
+      "n": 72,
+      "total_s": 133.5,
+      "median_s": 1.835
+    },
+    "encode_seconds": 10.45,
+    "scope": "Concurrent sessions; setup, model load, surface pass and review excluded."
+  },
+  "files": {
+    "starcat-host-test.mp4": {
+      "bytes": 2634452,
+      "sha256": "2ca5564f197e7da6d7fedd873434e6b4c6c0794fd3858cfee6ee57a21ac5db07"
+    },
+    "starcat-host-frames.jpg": {
+      "bytes": 672283,
+      "sha256": "b525c603f2a02d85983b62482bcc280f756b9d284c024240aff1a5db1b71cc25"
+    },
+    "identity.png": {
+      "bytes": 2725721,
+      "sha256": "f90e5444c36baec35a67b70bd8ff6f91f78bda95b4fc7fdd11de080d7876de81"
+    }
+  }
+}
